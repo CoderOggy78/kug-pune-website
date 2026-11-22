@@ -1,0 +1,81 @@
+export interface CommunityLinks {
+  whatsapp: string;
+  linkedin: string;
+  instagram: string;
+  github: string;
+  email: string;
+  hack2skillEvent: string;
+}
+
+export const COMMUNITY_INFO = {
+  name: 'Kotlin Pune User Group',
+  shortName: 'KUG Pune',
+  tagline: 'Where Pune Builds with Kotlin.',
+  subTagline: 'An independent developer community connecting engineers, students, and open-source contributors across Pune.',
+  location: 'Pune, Maharashtra, India',
+  established: '2024',
+  links: {
+    whatsapp: 'https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb',
+    linkedin: 'https://www.linkedin.com/company/kotlin-user-group-pune',
+    instagram: 'https://www.instagram.com/kugpune?avpt=MXJpeXBxbnR0bzM5bg%3D%3D',
+    github: 'https://github.com/kugpune',
+    email: 'contact@kugpune.org',
+    hack2skillEvent: 'https://hack2skill.com/event/promptwars-x-kotlin-user-group-pune',
+  } as CommunityLinks,
+  values: [
+    {
+      title: 'Technical Depth',
+      description: 'We focus on real engineering challenges—idiomatic Kotlin, concurrency with coroutines, compiler internals, and architecture patterns.',
+    },
+    {
+      title: 'Open Collaboration',
+      description: 'Whether you are writing your first Kotlin function or optimizing production multiplatform binaries, everyone has something to learn and share.',
+    },
+    {
+      title: 'Builder Mindset',
+      description: 'We don’t just listen to talks. We write code, build open source libraries, compete in hackathons, and solve real problems together.',
+    },
+    {
+      title: 'Community First',
+      description: 'Run by developers for developers. Free from gatekeeping, corporate bias, or paywalled knowledge.',
+    },
+  ],
+  focusAreas: [
+    {
+      id: 'kotlin-core',
+      title: 'Kotlin Fundamentals & Advanced',
+      description: 'Deep dive into language syntax, null safety guarantees, type systems, DSLs, and functional programming constructs.',
+      badge: 'Core Language',
+    },
+    {
+      id: 'android',
+      title: 'Modern Android Development',
+      description: 'Jetpack Compose, Android Architecture Components, reactive flows, and performance profiling on real devices.',
+      badge: 'Mobile Engineering',
+    },
+    {
+      id: 'kmp',
+      title: 'Kotlin Multiplatform (KMP)',
+      description: 'Shared business logic across Android, iOS, Desktop, and Web while preserving native UI and platform performance.',
+      badge: 'Cross-Platform',
+    },
+    {
+      id: 'coroutines',
+      title: 'Coroutines & Asynchronous Flow',
+      description: 'Structured concurrency, non-blocking asynchronous execution, backpressure handling, and reactive channels.',
+      badge: 'Concurrency',
+    },
+    {
+      id: 'competitive-programming',
+      title: 'Competitive Programming & Pre-Regionals',
+      description: 'Algorithms, data structures, and ICPC Pre-Regional problem-solving using Kotlin’s concise and expressive standard library.',
+      badge: 'Algorithms',
+    },
+    {
+      id: 'backend-cloud',
+      title: 'Server-Side & Cloud Kotlin',
+      description: 'Building microservices and high-throughput APIs with Ktor, Spring Boot, and cloud-native serverless runtimes.',
+      badge: 'Backend Systems',
+    },
+  ],
+};
