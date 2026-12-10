@@ -1,23 +1,25 @@
 import React from 'react';
 import { COMMUNITY_EVENTS } from '../data/events';
+import { COMMUNITY_INFO } from '../data/community';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { Calendar, MapPin, Clock, ExternalLink, CheckCircle2 } from 'lucide-react';
 
 export const EventsPage: React.FC = () => {
   const event = COMMUNITY_EVENTS[0];
+  const isConcluded = event.status === 'completed';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-12 text-left">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16 text-left">
       
       {/* Header */}
       <div className="space-y-4 max-w-3xl">
-        <Badge variant="accent">COMMUNITY HACKATHON</Badge>
+        <Badge variant="accent">EVENTS & PARTNERSHIPS</Badge>
         <h1 className="text-4xl sm:text-6xl font-bold text-[#252122] tracking-tight">
-          Upcoming Community Event
+          Community Events & Partnerships
         </h1>
         <p className="text-base sm:text-lg text-[#5A5553] leading-relaxed">
-          Join Kotlin User Group Pune for our flagship rapid prototyping and AI vibe coding hackathon sprint.
+          Explore KUG Pune's flagship hackathon sprints and our official community partnerships across the developer ecosystem.
         </p>
       </div>
 
@@ -28,10 +30,17 @@ export const EventsPage: React.FC = () => {
           {/* Main Details */}
           <div className="lg:col-span-8 space-y-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
-                Registrations Open
-              </span>
+              {isConcluded ? (
+                <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/[0.1] text-[#D4CFC9] border border-white/[0.14] flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A8A29E]"></span>
+                  Concluded Event
+                </span>
+              ) : (
+                <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+                  Registrations Open
+                </span>
+              )}
               <span className="text-xs font-mono px-3.5 py-1 rounded-full bg-white/[0.08] text-[#91CEEF]">
                 {event.category}
               </span>
@@ -63,14 +72,14 @@ export const EventsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Registration Action Buttons */}
+            {/* Registration / Archive Action Buttons */}
             <div className="pt-4 flex flex-wrap gap-3">
               <Button href={event.registrationUrl} variant="primary" size="lg" className="!bg-[#F4F0EC] !text-[#252122] hover:!bg-white shadow-sm">
-                <span>Register on Hack2Skill</span>
+                <span>{isConcluded ? 'View Event on Hack2Skill' : 'Register on Hack2Skill'}</span>
                 <ExternalLink size={14} />
               </Button>
               <Button href="https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb" variant="secondary" size="lg" className="!bg-white/[0.08] !text-white !border-white/[0.14] hover:!bg-white/[0.14]">
-                <span>Join Sprint WhatsApp Channel</span>
+                <span>Join Community WhatsApp</span>
               </Button>
             </div>
           </div>
@@ -110,6 +119,54 @@ export const EventsPage: React.FC = () => {
 
         </div>
       </div>
+
+      {/* Community Partnerships Section */}
+      <section className="space-y-8">
+        <div className="space-y-2 max-w-2xl">
+          <Badge variant="neutral">COMMUNITY PARTNERSHIPS</Badge>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
+            Partnered Initiatives
+          </h2>
+          <p className="text-sm sm:text-base text-[#5A5553] leading-relaxed">
+            Programs and developer conferences where KUG Pune participates as an official community partner.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {COMMUNITY_INFO.partnerships.map((partner) => (
+            <div
+              key={partner.id}
+              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-4 flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
+                    {partner.role}
+                  </span>
+                  <span
+                    className={`text-[11px] font-mono px-3 py-1 rounded-full ${
+                      partner.status === 'active'
+                        ? 'bg-[#10B981]/10 text-[#047857] font-semibold'
+                        : 'bg-black/[0.05] text-[#5A5553]'
+                    }`}
+                  >
+                    {partner.status === 'active' ? 'Active Partner' : 'Concluded'}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[#252122]">{partner.title}</h3>
+                  <div className="text-xs font-mono text-[#7F52FF] font-semibold">
+                    by {partner.organizer}
+                  </div>
+                </div>
+                <p className="text-sm text-[#5A5553] leading-relaxed">
+                  {partner.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
     </div>
   );

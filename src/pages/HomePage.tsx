@@ -16,7 +16,8 @@ import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 
 export const HomePage: React.FC = () => {
-  const upcomingEvent = COMMUNITY_EVENTS.find(e => e.status === 'upcoming') || COMMUNITY_EVENTS[0];
+  const featuredEvent = COMMUNITY_EVENTS.find(e => e.status === 'upcoming') || COMMUNITY_EVENTS[0];
+  const isEventConcluded = featuredEvent.status === 'completed';
   const organizers = CORE_TEAM.filter(m => m.department === 'Organizers');
   const departmentLeads = CORE_TEAM.filter(m => m.department === 'Leadership');
 
@@ -153,52 +154,59 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION: FEATURED UPCOMING EVENT (PROMPTWARS SPOTLIGHT) */}
+      {/* SECTION: FEATURED EVENT (PROMPTWARS SPOTLIGHT) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
         <div className="rounded-[32px] bg-[#1F1C1B] text-[#F4F0EC] p-8 sm:p-14 shadow-xl relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3.5 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] text-xs font-semibold border border-[#10B981]/30 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                  Registrations Open
-                </span>
+                {isEventConcluded ? (
+                  <span className="px-3.5 py-1 rounded-full bg-white/[0.1] text-[#D4CFC9] text-xs font-semibold border border-white/[0.14] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#A8A29E]"></span>
+                    Concluded Event
+                  </span>
+                ) : (
+                  <span className="px-3.5 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] text-xs font-semibold border border-[#10B981]/30 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                    Registrations Open
+                  </span>
+                )}
                 <span className="text-xs font-mono text-[#A8A29E] bg-white/[0.08] px-3.5 py-1 rounded-full">
-                  Partner: Hack2Skill & Build with AI
+                  Partner: {featuredEvent.partner}
                 </span>
               </div>
 
               <h2 className="text-3xl sm:text-5xl font-semibold text-[#F4F0EC] tracking-tight">
-                {upcomingEvent.title}
+                {featuredEvent.title}
               </h2>
 
               <p className="text-sm sm:text-base text-[#D4CFC9] leading-relaxed max-w-2xl">
-                {upcomingEvent.shortDescription}
+                {featuredEvent.shortDescription}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono text-[#A8A29E]">
                 <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
                   <div className="text-[#78716C] pb-1">FORMAT</div>
-                  <div className="text-white font-medium">{upcomingEvent.format} • Pune</div>
+                  <div className="text-white font-medium">{featuredEvent.format} • Pune</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
                   <div className="text-[#78716C] pb-1">SCHEDULE</div>
-                  <div className="text-white font-medium">{upcomingEvent.time}</div>
+                  <div className="text-white font-medium">{featuredEvent.time}</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
-                  <div className="text-[#78716C] pb-1">CHALLENGE</div>
-                  <div className="text-white font-medium">Vibe Coding & Kotlin</div>
+                  <div className="text-[#78716C] pb-1">STATUS</div>
+                  <div className="text-white font-medium">{isEventConcluded ? 'Concluded' : 'Vibe Coding & Kotlin'}</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-3">
-                <Button href={upcomingEvent.registrationUrl} size="lg" variant="primary" className="!bg-[#F4F0EC] !text-[#252122] hover:!bg-white">
-                  <span>Register on Hack2Skill</span>
+                <Button href={featuredEvent.registrationUrl} size="lg" variant="primary" className="!bg-[#F4F0EC] !text-[#252122] hover:!bg-white">
+                  <span>{isEventConcluded ? 'View Event on Hack2Skill' : 'Register on Hack2Skill'}</span>
                   <ExternalLink size={14} />
                 </Button>
                 <Button to="/events" size="lg" variant="secondary" className="!bg-white/[0.08] !text-white !border-white/[0.14] hover:!bg-white/[0.14]">
-                  <span>View Full Schedule</span>
+                  <span>View Event Details</span>
                 </Button>
               </div>
             </div>
@@ -209,7 +217,7 @@ export const HomePage: React.FC = () => {
                 Hacking Tracks
               </div>
               <ul className="space-y-3 text-xs text-[#D4CFC9]">
-                {upcomingEvent.tracks?.map((track, i) => (
+                {featuredEvent.tracks?.map((track, i) => (
                   <li key={i} className="flex items-start gap-2.5">
                     <CheckCircle2 size={14} className="text-[#10B981] mt-0.5 shrink-0" />
                     <span>{track}</span>
@@ -217,11 +225,65 @@ export const HomePage: React.FC = () => {
                 ))}
               </ul>
               <div className="pt-3 border-t border-white/[0.08] text-[11px] text-[#A8A29E]">
-                On-ground mentors from KUG Pune and Hack2Skill will guide participating teams throughout the sprint.
+                On-ground mentors from KUG Pune and Hack2Skill guided participating teams throughout the sprint.
               </div>
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* SECTION: COMMUNITY PARTNERSHIPS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <Badge variant="neutral">ECOSYSTEM COLLABORATIONS</Badge>
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
+              Community Partnerships
+            </h2>
+            <p className="text-sm text-[#5A5553] max-w-xl">
+              Initiatives and developer conferences where Kotlin User Group Pune collaborates as an official community partner.
+            </p>
+          </div>
+          <Button to="/events" variant="secondary" size="sm">
+            <span>View Events & Partnerships</span>
+            <ArrowRight size={14} />
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {COMMUNITY_INFO.partnerships.map((partner) => (
+            <div
+              key={partner.id}
+              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-4 flex flex-col justify-between hover:border-black/[0.16] transition-all"
+            >
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
+                    {partner.role}
+                  </span>
+                  <span
+                    className={`text-[11px] font-mono px-3 py-1 rounded-full ${
+                      partner.status === 'active'
+                        ? 'bg-[#10B981]/10 text-[#047857] font-semibold'
+                        : 'bg-black/[0.05] text-[#5A5553]'
+                    }`}
+                  >
+                    {partner.status === 'active' ? 'Active Partner' : 'Concluded'}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[#252122]">{partner.title}</h3>
+                  <div className="text-xs font-mono text-[#7F52FF] font-semibold">
+                    by {partner.organizer}
+                  </div>
+                </div>
+                <p className="text-sm text-[#5A5553] leading-relaxed">
+                  {partner.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -238,7 +300,7 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
           <Button to="/team" variant="secondary" size="sm">
-            <span>View All 22 Members</span>
+            <span>View All {CORE_TEAM.length} Members</span>
             <ArrowRight size={14} />
           </Button>
         </div>
@@ -277,7 +339,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         {/* Department Leads Sub-Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
           {departmentLeads.map((lead) => (
             <div
               key={lead.id}

@@ -127,13 +127,13 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Active Event Card */}
+          {/* Recent Event Card */}
           <div className="space-y-3 text-left">
-            <h4 className="text-xs uppercase font-mono tracking-wider text-[#76716E]">Active Event</h4>
+            <h4 className="text-xs uppercase font-mono tracking-wider text-[#76716E]">Recent Event</h4>
             <div className="p-4 rounded-2xl bg-white border border-black/[0.08] shadow-sm space-y-2 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[#252122]">PromptWars Sprint</span>
+                <span className="text-[10px] font-mono text-[#76716E] bg-[#ECE7E1] px-2 py-0.5 rounded-full">Concluded</span>
               </div>
               <p className="text-[#5A5553] leading-normal">
                 AI vibe coding & Kotlin prototyping hackathon with Hack2Skill.
@@ -144,7 +144,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[#7F52FF] font-medium hover:underline pt-1"
               >
-                <span>Register on Hack2skill</span>
+                <span>View on Hack2Skill</span>
                 <ArrowUpRight size={12} />
               </a>
             </div>

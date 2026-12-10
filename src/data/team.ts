@@ -2,7 +2,7 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
-  department: 'Organizers' | 'Leadership' | 'Technical Team' | 'Community Management' | 'Social Media';
+  department: 'Organizers' | 'Leadership' | 'Technical Team' | 'Community Management' | 'Social Media' | 'Assistive Core Team';
   bio: string;
   interests: string[];
   photo?: string;
@@ -94,6 +94,18 @@ export const CORE_TEAM: TeamMember[] = [
     isLead: true,
     socials: {
       linkedin: 'https://www.linkedin.com/in/anubhav-anand',
+    },
+  },
+  {
+    id: 'madhura-katre',
+    name: 'Madhura Katre',
+    role: 'Acting Lead',
+    department: 'Leadership',
+    bio: 'Serves as Acting Lead on the KUG Pune leadership team, coordinating community initiatives, cross-team execution, and ecosystem outreach.',
+    interests: ['Community Leadership', 'Content Strategy', 'Ecosystem Outreach'],
+    isLead: true,
+    socials: {
+      linkedin: 'https://www.linkedin.com/in/madhura-katre',
     },
   },
 
@@ -268,17 +280,6 @@ export const CORE_TEAM: TeamMember[] = [
     },
   },
   {
-    id: 'madhura-katre',
-    name: 'Madhura Katre',
-    role: 'Social Media Team Member',
-    department: 'Social Media',
-    bio: 'Curates technical spotlights, speaker intros, and post-event highlight summaries.',
-    interests: ['Content Strategy', 'Community Highlights', 'Speaker Promotion'],
-    socials: {
-      linkedin: 'https://www.linkedin.com/in/madhura-katre',
-    },
-  },
-  {
     id: 'samruddhi-lavale',
     name: 'Samruddhi Lavale',
     role: 'Social Media Team Member',
@@ -310,5 +311,47 @@ export const CORE_TEAM: TeamMember[] = [
     socials: {
       linkedin: 'https://www.linkedin.com/in/pranav-awate',
     },
+  },
+
+  // 6. Assistive Core Team Members
+  {
+    id: 'manaswi-mahurkar',
+    name: 'Manaswi Mahurkar',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    bio: 'Supports core team operations, community initiatives, and event execution across KUG Pune.',
+    interests: ['Community Operations', 'Event Support', 'Kotlin Ecosystem'],
+  },
+  {
+    id: 'kirti-chormale',
+    name: 'Kirti Chormale',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    bio: 'Supports core team operations, community initiatives, and event execution across KUG Pune.',
+    interests: ['Community Operations', 'Event Support', 'Kotlin Ecosystem'],
+  },
+  {
+    id: 'mansi-tanna',
+    name: 'Mansi Tanna',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    bio: 'Supports core team operations, community initiatives, and event execution across KUG Pune.',
+    interests: ['Community Operations', 'Event Support', 'Kotlin Ecosystem'],
+  },
+  {
+    id: 'parth-mangire',
+    name: 'Parth Mangire',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    bio: 'Supports core team operations, community initiatives, and event execution across KUG Pune.',
+    interests: ['Community Operations', 'Event Support', 'Kotlin Ecosystem'],
+  },
+  {
+    id: 'manvi-mittal',
+    name: 'Manvi Mittal',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    bio: 'Supports core team operations, community initiatives, and event execution across KUG Pune.',
+    interests: ['Community Operations', 'Event Support', 'Kotlin Ecosystem'],
   },
 ];

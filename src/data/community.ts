@@ -78,4 +78,24 @@ export const COMMUNITY_INFO = {
       badge: 'Backend Systems',
     },
   ],
+  partnerships: [
+    {
+      id: 'winter-of-code-6',
+      title: 'Winter of Code 6.0',
+      organizer: 'IIIT Kalyani',
+      role: 'Community Partner',
+      status: 'active' as const,
+      description:
+        'Official community partner for Winter of Code 6.0 by IIIT Kalyani, supporting open-source contributors, student builders, and collaborative engineering.',
+    },
+    {
+      id: 'cloud-community-days-2026',
+      title: 'Cloud Community Days 2026',
+      organizer: 'GDG Cloud Pune',
+      role: 'Community Partner',
+      status: 'concluded' as const,
+      description:
+        'Official community partner for Cloud Community Days 2026 by GDG Cloud Pune, bringing together Pune’s cloud-native and developer ecosystems.',
+    },
+  ],
 };

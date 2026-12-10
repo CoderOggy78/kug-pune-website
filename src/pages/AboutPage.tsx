@@ -26,7 +26,7 @@ export const AboutPage: React.FC = () => {
           <span>Community Leadership</span>
         </div>
         <p className="text-sm sm:text-base text-[#252122] font-medium leading-relaxed">
-          Kotlin Pune User Group is led by Community Organizer & Lead <strong>Vishwanath Barve</strong>, alongside Co-Organizers <strong>Sahil Jadhav</strong> and <strong>Shravan Shidruk</strong>, supported by the official 19-member department selection committee.
+          Kotlin Pune User Group is led by Community Organizer & Lead <strong>Vishwanath Barve</strong>, Co-Organizers <strong>Sahil Jadhav</strong> and <strong>Shravan Shidruk</strong>, and Acting Lead <strong>Madhura Katre</strong>, supported by our department leads, core team, and assistive core team.
         </p>
       </div>
 

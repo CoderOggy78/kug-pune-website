@@ -111,9 +111,9 @@ export const JoinPage: React.FC = () => {
           </div>
           <div className="space-y-2">
             <div className="text-xs font-mono text-[#7F52FF] font-semibold">STEP 03</div>
-            <h4 className="text-base font-bold text-[#252122]">Attend the Next Sprint</h4>
+            <h4 className="text-base font-bold text-[#252122]">Join Meetups & Partner Initiatives</h4>
             <p className="text-xs text-[#5A5553] leading-relaxed">
-              Register for PromptWars x KUG Pune and come write real code alongside fellow builders.
+              Stay updated in the WhatsApp community for upcoming sprints, meetups, and community partner initiatives like Winter of Code 6.0.
             </p>
           </div>
         </div>
