@@ -20,7 +20,6 @@ export const TeamPage: React.FC = () => {
   });
 
   const organizers = CORE_TEAM.filter((m) => m.isOrganizer);
-  const assistiveTeam = CORE_TEAM.filter((m) => m.department === 'Assistive Core Team');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16 text-left">
@@ -162,46 +161,6 @@ export const TeamPage: React.FC = () => {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Assistive Core Team Section */}
-      <div className="space-y-6 pt-4">
-        <div className="space-y-1">
-          <div className="text-xs uppercase font-mono tracking-wider text-[#7F52FF] font-semibold">
-            ASSISTIVE CORE TEAM
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#252122] tracking-tight">
-            Assistive Core Team
-          </h2>
-          <p className="text-sm text-[#5A5553]">
-            Core team members supporting operations, initiatives, and community execution across KUG Pune.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {assistiveTeam.map((member) => (
-            <div
-              key={member.id}
-              className="p-7 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-3 flex flex-col justify-between"
-            >
-              <div className="space-y-1.5">
-                <h3 className="text-lg font-bold text-[#252122]">{member.name}</h3>
-                <div className="text-xs font-semibold text-[#7F52FF]">{member.role}</div>
-                <div className="text-[11px] font-mono text-[#76716E]">{member.department}</div>
-              </div>
-              <div className="pt-3 border-t border-black/[0.06] flex flex-wrap gap-1">
-                {member.interests.map((interest) => (
-                  <span
-                    key={interest}
-                    className="text-[10px] font-mono text-[#5A5553] bg-[#ECE7E1] px-2 py-0.5 rounded-full"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
     </div>
