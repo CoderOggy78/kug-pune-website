@@ -46,10 +46,10 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-2">
           <Badge variant="neutral">BACKED BY</Badge>
           <h2 className="text-2xl sm:text-3xl font-semibold text-[#252122]">
-            Backed by JetBrains & Google for Education Community
+            Backed by JetBrains, Google for Education & API Community Pune
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {COMMUNITY_INFO.backedBy.map((backer) => (
             <a
               key={backer.id}

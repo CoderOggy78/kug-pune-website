@@ -109,14 +109,14 @@ export const HomePage: React.FC = () => {
         <div className="space-y-2 max-w-2xl">
           <Badge variant="accent">ECOSYSTEM SUPPORT</Badge>
           <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-            Backed by JetBrains & Google for Education Community
+            Backed by JetBrains, Google for Education & API Community Pune
           </h2>
           <p className="text-sm text-[#5A5553]">
-            Supported by the creators of Kotlin and developer education initiatives empowering engineers and students across Pune.
+            Supported by the creators of Kotlin, developer education programs, and Pune’s API engineering community.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {COMMUNITY_INFO.backedBy.map((backer) => (
             <a
               key={backer.id}
