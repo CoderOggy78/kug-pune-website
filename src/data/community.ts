@@ -135,5 +135,14 @@ export const COMMUNITY_INFO = {
       description:
         'OSCode is a student and developer-led open-source and technical community ecosystem empowering builders across campuses through hackathons, workshops, and collaborative engineering.',
     },
+    {
+      id: 'swift-iitj',
+      name: 'Swift Developer Group - IIT Jodhpur',
+      badge: 'Swift Developer Group • IITJ',
+      logo: '/assets/swift-iitj-logo.png',
+      url: 'https://swiftdevelopergroup-iitj.vercel.app',
+      description:
+        'Swift Developer Group at IIT Jodhpur fosters Apple ecosystem engineering, Swift, and cross-platform mobile development. Collaborating across Kotlin Multiplatform and iOS tooling, they bridge native mobile communities.',
+    },
   ],
 };

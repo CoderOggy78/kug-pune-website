@@ -68,6 +68,8 @@ export const AboutPage: React.FC = () => {
                   className={`w-auto object-contain ${
                     backer.id === 'oscode'
                       ? 'h-14 w-14 rounded-2xl object-cover shadow-sm'
+                      : backer.id === 'swift-iitj'
+                      ? 'h-12 w-12 object-contain'
                       : backer.id === 'api-community-pune'
                       ? 'max-h-14'
                       : backer.id === 'google-for-education'
@@ -79,6 +81,16 @@ export const AboutPage: React.FC = () => {
                   <span className="text-2xl font-bold tracking-tight text-[#252122]">
                     OSCode
                   </span>
+                )}
+                {backer.id === 'swift-iitj' && (
+                  <div className="leading-tight">
+                    <div className="text-lg font-bold tracking-tight text-[#252122]">
+                      Swift Developer Group
+                    </div>
+                    <div className="text-xs font-mono text-[#5A5553]">
+                      IIT Jodhpur
+                    </div>
+                  </div>
                 )}
               </div>
               <p className="text-sm text-[#5A5553] leading-relaxed">{backer.description}</p>
