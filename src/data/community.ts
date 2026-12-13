@@ -160,5 +160,14 @@ export const COMMUNITY_INFO = {
       description:
         'Swift Developer Group at IIT Jodhpur fosters Apple ecosystem engineering, Swift, and cross-platform mobile development. Collaborating across Kotlin Multiplatform and iOS tooling, they bridge native mobile communities.',
     },
+    {
+      id: 'hackerrank-svyasa',
+      name: 'HackerRank Crew | S-Vyasa School of Technology',
+      badge: 'HackerRank Crew • S-Vyasa',
+      logo: '/assets/hackerrank-svyasa-logo.png',
+      url: 'https://www.linkedin.com/company/hackerrank-crew-s-vyasa-school-of-technology',
+      description:
+        'HackerRank Campus Crew at S-Vyasa School of Technology empowers student developers with competitive programming, algorithmic problem-solving, and campus engineering initiatives.',
+    },
   ],
 };

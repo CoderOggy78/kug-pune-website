@@ -108,7 +108,7 @@ export const HomePage: React.FC = () => {
             Backed by Ecosystem Leaders & Communities
           </h2>
           <p className="text-sm text-[#5A5553]">
-            Supported by JetBrains, Google for Education Community, API Community Pune, OSCode, and Swift Developer Group - IIT Jodhpur.
+            Supported by JetBrains, Google for Education Community, API Community Pune, OSCode, Swift Developer Group - IIT Jodhpur, and HackerRank Crew | S-Vyasa School of Technology.
           </p>
         </div>
 
@@ -136,8 +136,8 @@ export const HomePage: React.FC = () => {
                     src={backer.logo}
                     alt={backer.name}
                     className={`w-auto object-contain ${
-                      backer.id === 'oscode'
-                        ? 'h-14 w-14 rounded-2xl object-cover shadow-sm'
+                      backer.id === 'oscode' || backer.id === 'hackerrank-svyasa'
+                        ? 'h-14 w-14 rounded-2xl object-cover shadow-sm bg-[#121216]'
                         : backer.id === 'swift-iitj'
                         ? 'h-12 w-12 object-contain'
                         : backer.id === 'api-community-pune'
@@ -159,6 +159,16 @@ export const HomePage: React.FC = () => {
                       </div>
                       <div className="text-xs font-mono text-[#5A5553]">
                         IIT Jodhpur
+                      </div>
+                    </div>
+                  )}
+                  {backer.id === 'hackerrank-svyasa' && (
+                    <div className="leading-tight">
+                      <div className="text-lg font-bold tracking-tight text-[#252122]">
+                        HackerRank Crew
+                      </div>
+                      <div className="text-xs font-mono text-[#5A5553]">
+                        S-Vyasa School of Technology
                       </div>
                     </div>
                   )}
