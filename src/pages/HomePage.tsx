@@ -104,6 +104,54 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* SECTION: BACKED BY */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
+        <div className="space-y-2 max-w-2xl">
+          <Badge variant="accent">ECOSYSTEM SUPPORT</Badge>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
+            Backed by JetBrains & Google for Education Community
+          </h2>
+          <p className="text-sm text-[#5A5553]">
+            Supported by the creators of Kotlin and developer education initiatives empowering engineers and students across Pune.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {COMMUNITY_INFO.backedBy.map((backer) => (
+            <a
+              key={backer.id}
+              href={backer.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-8 sm:p-10 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-all shadow-sm flex flex-col justify-between space-y-6 group"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
+                    {backer.badge}
+                  </span>
+                  <div className="w-8 h-8 rounded-full border border-black/[0.08] flex items-center justify-center text-[#252122] group-hover:bg-[#252122] group-hover:text-white transition-colors shrink-0">
+                    <ArrowUpRight size={14} />
+                  </div>
+                </div>
+
+                <div className="h-12 flex items-center">
+                  <img
+                    src={backer.logo}
+                    alt={backer.name}
+                    className="max-h-10 sm:max-h-11 w-auto object-contain"
+                  />
+                </div>
+
+                <p className="text-sm text-[#5A5553] leading-relaxed">
+                  {backer.description}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION: WHAT WE DO (JAMIE WINDELL CASE-STUDY CARDS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">

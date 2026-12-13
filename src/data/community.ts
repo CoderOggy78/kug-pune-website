@@ -98,4 +98,24 @@ export const COMMUNITY_INFO = {
         'Official community partner for Cloud Community Days 2026 by GDG Cloud Pune, bringing together Pune’s cloud-native and developer ecosystems.',
     },
   ],
+  backedBy: [
+    {
+      id: 'jetbrains',
+      name: 'JetBrains',
+      badge: 'Backed by JetBrains',
+      logo: '/assets/jetbrains-logo.png',
+      url: 'https://www.jetbrains.com/',
+      description:
+        'JetBrains is the creator of the Kotlin programming language and industry-standard developer tools including IntelliJ IDEA, Kotlin Multiplatform tooling, and the K2 compiler. Backed by JetBrains, KUG Pune brings official Kotlin insights, language updates, and engineering best practices directly to Pune’s developer community.',
+    },
+    {
+      id: 'google-for-education',
+      name: 'Google for Education Community',
+      badge: 'Google for Education Community',
+      logo: '/assets/google-for-education-logo.png',
+      url: 'https://edu.google.com/',
+      description:
+        'Google for Education empowers students, educators, and campus developer communities with modern Android, cloud, and collaborative learning technologies. Supported through the Google for Education Community, KUG Pune helps bridge university builders and aspiring engineers with hands-on workshops and real-world software craft.',
+    },
+  ],
 };
