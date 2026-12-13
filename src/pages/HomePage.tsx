@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   ArrowUpRight, 
-  ExternalLink,
-  CheckCircle2
+  ExternalLink
 } from 'lucide-react';
 import { COMMUNITY_INFO } from '../data/community';
-import { COMMUNITY_EVENTS } from '../data/events';
 import { CORE_TEAM } from '../data/team';
 import { LEARNING_PATHS } from '../data/learn';
 import { HeroWorkbench } from '../components/home/HeroWorkbench';
@@ -16,8 +14,6 @@ import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 
 export const HomePage: React.FC = () => {
-  const featuredEvent = COMMUNITY_EVENTS.find(e => e.status === 'upcoming') || COMMUNITY_EVENTS[0];
-  const isEventConcluded = featuredEvent.status === 'completed';
   const organizers = CORE_TEAM.filter(m => m.department === 'Organizers');
   const departmentLeads = CORE_TEAM.filter(m => m.department === 'Leadership');
 
@@ -224,85 +220,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* SECTION: FEATURED EVENT (PROMPTWARS SPOTLIGHT) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <div className="rounded-[32px] bg-[#1F1C1B] text-[#F4F0EC] p-8 sm:p-14 shadow-xl relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <div className="lg:col-span-8 space-y-6">
-              <div className="flex flex-wrap items-center gap-2">
-                {isEventConcluded ? (
-                  <span className="px-3.5 py-1 rounded-full bg-white/[0.1] text-[#D4CFC9] text-xs font-semibold border border-white/[0.14] flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A8A29E]"></span>
-                    Concluded Event
-                  </span>
-                ) : (
-                  <span className="px-3.5 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] text-xs font-semibold border border-[#10B981]/30 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                    Registrations Open
-                  </span>
-                )}
-                <span className="text-xs font-mono text-[#A8A29E] bg-white/[0.08] px-3.5 py-1 rounded-full">
-                  Partner: {featuredEvent.partner}
-                </span>
-              </div>
-
-              <h2 className="text-3xl sm:text-5xl font-semibold text-[#F4F0EC] tracking-tight">
-                {featuredEvent.title}
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#D4CFC9] leading-relaxed max-w-2xl">
-                {featuredEvent.shortDescription}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono text-[#A8A29E]">
-                <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
-                  <div className="text-[#78716C] pb-1">FORMAT</div>
-                  <div className="text-white font-medium">{featuredEvent.format} • Pune</div>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
-                  <div className="text-[#78716C] pb-1">SCHEDULE</div>
-                  <div className="text-white font-medium">{featuredEvent.time}</div>
-                </div>
-                <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08]">
-                  <div className="text-[#78716C] pb-1">STATUS</div>
-                  <div className="text-white font-medium">{isEventConcluded ? 'Concluded' : 'Vibe Coding & Kotlin'}</div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-3">
-                <Button href={featuredEvent.registrationUrl} size="lg" variant="primary" className="!bg-[#F4F0EC] !text-[#252122] hover:!bg-white">
-                  <span>{isEventConcluded ? 'View Event on Hack2Skill' : 'Register on Hack2Skill'}</span>
-                  <ExternalLink size={14} />
-                </Button>
-                <Button to="/events" size="lg" variant="secondary" className="!bg-white/[0.08] !text-white !border-white/[0.14] hover:!bg-white/[0.14]">
-                  <span>View Event Details</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Right side tracks */}
-            <div className="lg:col-span-4 p-6 rounded-2xl bg-white/[0.05] border border-white/[0.08] space-y-4">
-              <div className="text-xs uppercase font-mono tracking-wider text-[#91CEEF]">
-                Hacking Tracks
-              </div>
-              <ul className="space-y-3 text-xs text-[#D4CFC9]">
-                {featuredEvent.tracks?.map((track, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={14} className="text-[#10B981] mt-0.5 shrink-0" />
-                    <span>{track}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-3 border-t border-white/[0.08] text-[11px] text-[#A8A29E]">
-                On-ground mentors from KUG Pune and Hack2Skill guided participating teams throughout the sprint.
-              </div>
-            </div>
-
-          </div>
         </div>
       </section>
 
