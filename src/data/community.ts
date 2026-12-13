@@ -85,8 +85,22 @@ export const COMMUNITY_INFO = {
       organizer: 'IIIT Kalyani',
       role: 'Community Partner',
       status: 'active' as const,
+      url: 'https://woc6.devfolio.co',
+      logo: '/assets/woc6-logo.jpg',
       description:
         'Official community partner for Winter of Code 6.0 by IIIT Kalyani, supporting open-source contributors, student builders, and collaborative engineering.',
+    },
+    {
+      id: 'elite-coders-woc',
+      title: 'Winter of Code',
+      organizer: 'Elite Coders',
+      role: 'Community Partner',
+      status: 'active' as const,
+      url: 'https://www.winterofcode.xyz',
+      registerUrl: 'https://winterofcode.xyz/kugpune',
+      logo: '/assets/elite-coders-logo.jpg',
+      description:
+        'Official community partner for Elite Coders Winter of Code, empowering developers and students to ship real open-source contributions with dedicated community registration.',
     },
     {
       id: 'cloud-community-days-2026',
@@ -94,6 +108,8 @@ export const COMMUNITY_INFO = {
       organizer: 'GDG Cloud Pune',
       role: 'Community Partner',
       status: 'concluded' as const,
+      url: 'https://ccd.gdgcloudpune.in',
+      logo: '/assets/gdg-cloud-pune-logo.jpg',
       description:
         'Official community partner for Cloud Community Days 2026 by GDG Cloud Pune, bringing together Pune’s cloud-native and developer ecosystems.',
     },

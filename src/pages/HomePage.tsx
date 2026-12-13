@@ -324,13 +324,13 @@ export const HomePage: React.FC = () => {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {COMMUNITY_INFO.partnerships.map((partner) => (
             <div
               key={partner.id}
-              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-4 flex flex-col justify-between hover:border-black/[0.16] transition-all"
+              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-5 flex flex-col justify-between hover:border-black/[0.16] transition-all"
             >
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
                     {partner.role}
@@ -345,15 +345,49 @@ export const HomePage: React.FC = () => {
                     {partner.status === 'active' ? 'Active Partner' : 'Concluded'}
                   </span>
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-[#252122]">{partner.title}</h3>
-                  <div className="text-xs font-mono text-[#7F52FF] font-semibold">
-                    by {partner.organizer}
+                <div className="flex items-center gap-4">
+                  {partner.logo && (
+                    <img
+                      src={partner.logo}
+                      alt={partner.title}
+                      className="w-14 h-14 rounded-2xl object-cover border border-black/[0.08] shadow-sm shrink-0 bg-[#18181B]"
+                    />
+                  )}
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-semibold text-[#252122] leading-snug">{partner.title}</h3>
+                    <div className="text-xs font-mono text-[#7F52FF] font-semibold">
+                      by {partner.organizer}
+                    </div>
                   </div>
                 </div>
                 <p className="text-sm text-[#5A5553] leading-relaxed">
                   {partner.description}
                 </p>
+              </div>
+
+              <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
+                {partner.registerUrl && (
+                  <a
+                    href={partner.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
+                  >
+                    <span>Register via KUG Pune</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                )}
+                {partner.url && (
+                  <a
+                    href={partner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
+                  >
+                    <span>Visit Website</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
               </div>
             </div>
           ))}
