@@ -46,10 +46,10 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-2">
           <Badge variant="neutral">BACKED BY</Badge>
           <h2 className="text-2xl sm:text-3xl font-semibold text-[#252122]">
-            Backed by JetBrains, Google for Education & API Community Pune
+            Backed by Ecosystem Leaders & Communities
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {COMMUNITY_INFO.backedBy.map((backer) => (
             <a
               key={backer.id}
@@ -61,18 +61,25 @@ export const AboutPage: React.FC = () => {
               <div className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122] inline-block">
                 {backer.badge}
               </div>
-              <div className="h-16 flex items-center">
+              <div className="h-16 flex items-center gap-3.5">
                 <img
                   src={backer.logo}
                   alt={backer.name}
                   className={`w-auto object-contain ${
-                    backer.id === 'api-community-pune'
+                    backer.id === 'oscode'
+                      ? 'h-14 w-14 rounded-2xl object-cover shadow-sm'
+                      : backer.id === 'api-community-pune'
                       ? 'max-h-14'
                       : backer.id === 'google-for-education'
                       ? 'max-h-9'
                       : 'max-h-10'
                   }`}
                 />
+                {backer.id === 'oscode' && (
+                  <span className="text-2xl font-bold tracking-tight text-[#252122]">
+                    OSCode
+                  </span>
+                )}
               </div>
               <p className="text-sm text-[#5A5553] leading-relaxed">{backer.description}</p>
             </a>

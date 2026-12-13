@@ -126,5 +126,14 @@ export const COMMUNITY_INFO = {
       description:
         'The API Community (API Community Pune) connects backend engineers, API architects, and developer groups around modern API design, distributed systems, and developer tooling. Supported by API Community Pune, KUG Pune collaborates on backend engineering, Ktor services, and cross-community initiatives.',
     },
+    {
+      id: 'oscode',
+      name: 'OSCode',
+      badge: 'OSCode Community',
+      logo: '/assets/oscode-logo.jpg',
+      url: 'https://www.communityx.in',
+      description:
+        'OSCode is a student and developer-led open-source and technical community ecosystem empowering builders across campuses through hackathons, workshops, and collaborative engineering.',
+    },
   ],
 };
