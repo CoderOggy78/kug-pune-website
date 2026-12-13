@@ -61,11 +61,17 @@ export const AboutPage: React.FC = () => {
               <div className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122] inline-block">
                 {backer.badge}
               </div>
-              <div className="h-11 flex items-center">
+              <div className="h-16 flex items-center">
                 <img
                   src={backer.logo}
                   alt={backer.name}
-                  className="max-h-10 w-auto object-contain"
+                  className={`w-auto object-contain ${
+                    backer.id === 'api-community-pune'
+                      ? 'max-h-14'
+                      : backer.id === 'google-for-education'
+                      ? 'max-h-9'
+                      : 'max-h-10'
+                  }`}
                 />
               </div>
               <p className="text-sm text-[#5A5553] leading-relaxed">{backer.description}</p>

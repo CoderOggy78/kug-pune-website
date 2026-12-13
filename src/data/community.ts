@@ -121,7 +121,7 @@ export const COMMUNITY_INFO = {
       id: 'api-community-pune',
       name: 'The API Community (API Community Pune)',
       badge: 'API Community Pune',
-      logo: '/assets/api-community-logo.jpg',
+      logo: '/assets/api-community-logo.png',
       url: 'https://www.theapicommunity.org',
       description:
         'The API Community (API Community Pune) connects backend engineers, API architects, and developer groups around modern API design, distributed systems, and developer tooling. Supported by API Community Pune, KUG Pune collaborates on backend engineering, Ktor services, and cross-community initiatives.',

@@ -135,11 +135,17 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="h-12 flex items-center">
+                <div className="h-16 flex items-center">
                   <img
                     src={backer.logo}
                     alt={backer.name}
-                    className="max-h-10 sm:max-h-11 w-auto object-contain"
+                    className={`w-auto object-contain ${
+                      backer.id === 'api-community-pune'
+                        ? 'max-h-14'
+                        : backer.id === 'google-for-education'
+                        ? 'max-h-9 sm:max-h-10'
+                        : 'max-h-10 sm:max-h-11'
+                    }`}
                   />
                 </div>
 
