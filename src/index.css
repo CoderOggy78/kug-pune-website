@@ -104,7 +104,8 @@ html.dark .bg-\[\#EBE6E0\] {
   background-color: #121110 !important;
 }
 
-html.dark .bg-white {
+html.dark .bg-white,
+html.dark .bg-\[\#FFFFFF\] {
   background-color: #1D1B1A !important;
 }
 
