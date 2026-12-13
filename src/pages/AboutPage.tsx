@@ -65,7 +65,7 @@ export const AboutPage: React.FC = () => {
                 <div
                   className={`flex items-center justify-center ${
                     backer.id !== 'oscode' && backer.id !== 'hackerrank-svyasa'
-                      ? 'dark:bg-[#F4F0EC] dark:px-3.5 dark:py-2 dark:rounded-xl'
+                      ? 'backer-logo-light-pill'
                       : ''
                   }`}
                 >

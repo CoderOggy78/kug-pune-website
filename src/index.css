@@ -80,127 +80,147 @@
 }
 
 /* =========================================================
-   DARK MODE THEME (Warm Espresso & Charcoal Craft System)
+   DARK MODE THEME (Activated ONLY via html.dark toggle)
    ========================================================= */
 html.dark body {
-  background-color: #131110;
-  color: #F4F0EC;
+  background-color: #121110 !important;
+  color: #F5F2EE !important;
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #131110;
+  background: #121110;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #2E2A28;
+  background: #332F2D;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #423D3A;
+  background: #4A4441;
 }
 
-/* Surfaces */
+/* Canvas & Surfaces */
 html.dark .bg-\[\#EBE6E0\] {
-  background-color: #131110 !important;
+  background-color: #121110 !important;
 }
 
 html.dark .bg-white {
-  background-color: #1C1A19 !important;
+  background-color: #1D1B1A !important;
 }
 
 html.dark .bg-white\/85 {
-  background-color: rgba(28, 26, 25, 0.88) !important;
+  background-color: rgba(29, 27, 26, 0.90) !important;
 }
 
-html.dark .bg-\[\#ECE7E1\] {
-  background-color: #282523 !important;
-}
-
+html.dark .bg-\[\#ECE7E1\],
 html.dark .bg-\[\#F4F0EC\] {
-  background-color: #282523 !important;
+  background-color: #2A2725 !important;
 }
 
-/* Dark feature cards & primary buttons keep crisp contrast */
+/* Dark Feature Cards (PromptWars / How to Contribute / Footer CTA) */
 html.dark .bg-\[\#1F1C1B\] {
   background-color: #181615 !important;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-html.dark .bg-\[\#252122\] {
-  background-color: #F4F0EC !important;
-  color: #131110 !important;
-}
-
-html.dark .bg-\[\#252122\]:hover {
-  background-color: #FFFFFF !important;
-}
-
-/* Keep the giant Footer CTA banner & dark cards crisp */
 html.dark footer .rounded-\[32px\].bg-\[\#252122\] {
   background-color: #181615 !important;
-  color: #F4F0EC !important;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #F5F2EE !important;
+  border: 1px solid rgba(255, 255, 255, 0.11);
 }
 
-html.dark .bg-\[\#1F1C1B\] .bg-\[\#F4F0EC\],
-html.dark footer .rounded-\[32px\] .bg-\[\#F4F0EC\] {
-  background-color: #F4F0EC !important;
-  color: #131110 !important;
-}
-
-/* Typography */
+/* High-Contrast Typography */
 html.dark .text-\[\#252122\] {
-  color: #F4F0EC !important;
+  color: #F5F2EE !important;
 }
 
 html.dark .text-\[\#5A5553\] {
-  color: #B5AFA9 !important;
+  color: #C8C2BC !important;
 }
 
 html.dark .text-\[\#76716E\] {
-  color: #8C8580 !important;
+  color: #9D9690 !important;
 }
 
 html.dark .text-\[\#7F52FF\] {
-  color: #A385FF !important;
+  color: #B197FC !important;
 }
 
 html.dark .text-\[\#047857\] {
   color: #34D399 !important;
 }
 
-/* Ensure inverted dark buttons keep dark text on light surface */
+html.dark .text-\[\#C2410C\] {
+  color: #FB923C !important;
+}
+
+/* Primary & Inverted Buttons */
 html.dark a.bg-\[\#252122\],
-html.dark button.bg-\[\#252122\] {
-  background-color: #F4F0EC !important;
-  color: #131110 !important;
+html.dark button.bg-\[\#252122\],
+html.dark .bg-\[\#252122\]:not(footer .rounded-\[32px\]) {
+  background-color: #F5F2EE !important;
+  color: #121110 !important;
+}
+
+html.dark a.bg-\[\#252122\]:hover,
+html.dark button.bg-\[\#252122\]:hover {
+  background-color: #FFFFFF !important;
 }
 
 html.dark a.bg-\[\#252122\] svg,
 html.dark button.bg-\[\#252122\] svg {
-  color: #131110 !important;
+  color: #121110 !important;
 }
 
-/* Borders & Dividers */
+html.dark .bg-\[\#1F1C1B\] .bg-\[\#F4F0EC\],
+html.dark footer .rounded-\[32px\] .bg-\[\#F4F0EC\] {
+  background-color: #F5F2EE !important;
+  color: #121110 !important;
+}
+
+/* Borders & Interactive States */
 html.dark .border-black\/\[0\.06\],
 html.dark .border-black\/\[0\.07\],
 html.dark .border-black\/\[0\.08\],
 html.dark .border-black\/\[0\.09\],
 html.dark .border-black\/\[0\.1\],
 html.dark .border-black\/\[0\.15\] {
-  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
 }
 
 html.dark .hover\:border-black\/\[0\.16\]:hover,
 html.dark .hover\:border-black\/\[0\.18\]:hover {
-  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
 html.dark .hover\:bg-black\/\[0\.03\]:hover,
 html.dark .hover\:bg-black\/\[0\.04\]:hover {
-  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 html.dark .hover\:bg-\[\#ECE7E1\]:hover {
-  background-color: #2E2A28 !important;
+  background-color: #34302D !important;
+}
+
+html.dark .hover\:text-\[\#252122\]:hover {
+  color: #FFFFFF !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1D1B1A !important;
+  color: #F5F2EE !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark input::placeholder {
+  color: #8C8580 !important;
+}
+
+/* Brand Logos Light Badge in Dark Mode */
+html.dark .backer-logo-light-pill {
+  background-color: #F5F2EE;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
 }
