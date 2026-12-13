@@ -62,21 +62,29 @@ export const AboutPage: React.FC = () => {
                 {backer.badge}
               </div>
               <div className="h-16 flex items-center gap-3.5">
-                <img
-                  src={backer.logo}
-                  alt={backer.name}
-                  className={`w-auto object-contain ${
-                    backer.id === 'oscode' || backer.id === 'hackerrank-svyasa'
-                      ? 'h-14 w-14 rounded-2xl object-cover shadow-sm bg-[#121216]'
-                      : backer.id === 'swift-iitj'
-                      ? 'h-12 w-12 object-contain'
-                      : backer.id === 'api-community-pune'
-                      ? 'max-h-14'
-                      : backer.id === 'google-for-education'
-                      ? 'max-h-9'
-                      : 'max-h-10'
+                <div
+                  className={`flex items-center justify-center ${
+                    backer.id !== 'oscode' && backer.id !== 'hackerrank-svyasa'
+                      ? 'dark:bg-[#F4F0EC] dark:px-3.5 dark:py-2 dark:rounded-xl'
+                      : ''
                   }`}
-                />
+                >
+                  <img
+                    src={backer.logo}
+                    alt={backer.name}
+                    className={`w-auto object-contain ${
+                      backer.id === 'oscode' || backer.id === 'hackerrank-svyasa'
+                        ? 'h-14 w-14 rounded-2xl object-cover shadow-sm bg-[#121216]'
+                        : backer.id === 'swift-iitj'
+                        ? 'h-10 w-10 object-contain'
+                        : backer.id === 'api-community-pune'
+                        ? 'max-h-12'
+                        : backer.id === 'google-for-education'
+                        ? 'max-h-8'
+                        : 'max-h-9'
+                    }`}
+                  />
+                </div>
                 {backer.id === 'oscode' && (
                   <span className="text-2xl font-bold tracking-tight text-[#252122]">
                     OSCode

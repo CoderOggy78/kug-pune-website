@@ -1,10 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return document.documentElement.classList.contains('dark');
+    }
+    return false;
+  });
   const location = useLocation();
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('kug-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('kug-theme', 'light');
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((prev) => !prev);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -54,8 +72,16 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Right Action Button */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right Action Buttons */}
+        <div className="hidden md:flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full text-[#5A5553] hover:text-[#252122] hover:bg-black/[0.04] transition-colors"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <Link
             to="/join"
             className="text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-all hover:scale-[1.02] flex items-center gap-1.5 shadow-sm"
@@ -65,8 +91,15 @@ export const Navbar: React.FC = () => {
           </Link>
         </div>
 
-        {/* Mobile menu trigger */}
-        <div className="flex md:hidden">
+        {/* Mobile theme & menu trigger */}
+        <div className="flex md:hidden items-center gap-1">
+          <button
+            onClick={toggleTheme}
+            className="p-1.5 rounded-full text-[#5A5553] hover:text-[#252122] focus:outline-none"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-1.5 rounded-full text-[#5A5553] hover:text-[#252122] focus:outline-none"
