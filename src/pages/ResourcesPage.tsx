@@ -29,7 +29,11 @@ export const ResourcesPage: React.FC = () => {
       item.tags.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
 
     const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchesDifficulty = selectedDifficulty === 'All' || item.difficulty === selectedDifficulty;
+    // 'All Levels' resources suit every audience, so they match any difficulty filter.
+    const matchesDifficulty =
+      selectedDifficulty === 'All' ||
+      item.difficulty === 'All Levels' ||
+      item.difficulty === selectedDifficulty;
 
     return matchesSearch && matchesCategory && matchesDifficulty;
   });
