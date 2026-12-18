@@ -1,3 +1,15 @@
+export interface CommunityPartnership {
+  id: string;
+  title: string;
+  organizer: string;
+  role: string;
+  status: 'active' | 'concluded';
+  url?: string;
+  registerUrl?: string;
+  logo?: string;
+  description: string;
+}
+
 export interface CommunityLinks {
   whatsapp: string;
   linkedin: string;
@@ -103,6 +115,17 @@ export const COMMUNITY_INFO = {
         'Official community partner for Elite Coders Winter of Code, empowering developers and students to ship real open-source contributions with dedicated community registration.',
     },
     {
+      id: 'aws-sbg-iitj',
+      title: 'AWS Student Builder Group',
+      organizer: 'IIT Jodhpur',
+      role: 'Community Partner',
+      status: 'active' as const,
+      url: 'https://aws-sbhl-iitj.vercel.app',
+      logo: '/assets/aws-sbg-iitj-logo.png',
+      description:
+        'Official community partner with AWS Student Builder Group at IIT Jodhpur, collaborating on cloud-native engineering, AWS builder initiatives, and student developer communities.',
+    },
+    {
       id: 'cloud-community-days-2026',
       title: 'Cloud Community Days 2026',
       organizer: 'GDG Cloud Pune',
@@ -113,7 +136,7 @@ export const COMMUNITY_INFO = {
       description:
         'Official community partner for Cloud Community Days 2026 by GDG Cloud Pune, bringing together Pune’s cloud-native and developer ecosystems.',
     },
-  ],
+  ] as CommunityPartnership[],
   backedBy: [
     {
       id: 'jetbrains',

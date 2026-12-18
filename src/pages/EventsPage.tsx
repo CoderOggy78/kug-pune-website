@@ -132,7 +132,7 @@ export const EventsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {COMMUNITY_INFO.partnerships.map((partner) => (
             <div
               key={partner.id}
@@ -173,30 +173,32 @@ export const EventsPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
-                {partner.registerUrl && (
-                  <a
-                    href={partner.registerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
-                  >
-                    <span>Register via KUG Pune</span>
-                    <ArrowUpRight size={13} />
-                  </a>
-                )}
-                {partner.url && (
-                  <a
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
-                  >
-                    <span>Visit Website</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-              </div>
+              {(partner.registerUrl || partner.url) && (
+                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
+                  {partner.registerUrl && (
+                    <a
+                      href={partner.registerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
+                    >
+                      <span>Register via KUG Pune</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {partner.url && (
+                    <a
+                      href={partner.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
+                    >
+                      <span>Visit Website</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>

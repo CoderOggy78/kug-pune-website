@@ -259,7 +259,7 @@ export const HomePage: React.FC = () => {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {COMMUNITY_INFO.partnerships.map((partner) => (
             <div
               key={partner.id}
@@ -300,30 +300,32 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
-                {partner.registerUrl && (
-                  <a
-                    href={partner.registerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
-                  >
-                    <span>Register via KUG Pune</span>
-                    <ArrowUpRight size={13} />
-                  </a>
-                )}
-                {partner.url && (
-                  <a
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
-                  >
-                    <span>Visit Website</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-              </div>
+              {(partner.registerUrl || partner.url) && (
+                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
+                  {partner.registerUrl && (
+                    <a
+                      href={partner.registerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
+                    >
+                      <span>Register via KUG Pune</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {partner.url && (
+                    <a
+                      href={partner.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
+                    >
+                      <span>Visit Website</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -342,40 +344,58 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
           <Button to="/team" variant="secondary" size="sm">
-            <span>View All {CORE_TEAM.length} Members</span>
+            <span>Meet the Core Team</span>
             <ArrowRight size={14} />
           </Button>
         </div>
 
         {/* Top 3 Organizers Highlight */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {organizers.map((organizer) => (
             <div
               key={organizer.id}
-              className="p-8 rounded-[28px] border border-black/[0.09] bg-white shadow-sm space-y-4 flex flex-col justify-between hover:border-black/[0.18] transition-all"
+              className="group rounded-[28px] border border-black/[0.09] bg-white shadow-sm overflow-hidden flex flex-col justify-between hover:border-black/[0.18] transition-all"
             >
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold text-[#252122]">{organizer.name}</h3>
-                    <span className="text-[10px] font-semibold uppercase text-[#7F52FF] bg-[#7F52FF]/10 px-2.5 py-0.5 rounded-full">
-                      Organizer
-                    </span>
+              <div>
+                {organizer.photo && (
+                  <div className="p-3 pb-0">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-[#ECE7E1]">
+                      <img
+                        src={organizer.photo}
+                        alt={`${organizer.name} — ${organizer.role}`}
+                        loading="lazy"
+                        className={`w-full h-full object-cover ${
+                          organizer.photoPosition || 'object-top'
+                        } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+                      />
+                    </div>
                   </div>
-                  <div className="text-xs font-semibold text-[#7F52FF]">{organizer.role}</div>
+                )}
+                <div className="p-8 space-y-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-[#252122]">{organizer.name}</h3>
+                      <span className="text-[10px] font-semibold uppercase text-[#7F52FF] bg-[#7F52FF]/10 px-2.5 py-0.5 rounded-full">
+                        Organizer
+                      </span>
+                    </div>
+                    <div className="text-xs font-semibold text-[#7F52FF]">{organizer.role}</div>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5A5553] leading-relaxed pt-1">
+                    {organizer.bio}
+                  </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#5A5553] leading-relaxed pt-1">
-                  {organizer.bio}
-                </p>
               </div>
 
-              <div className="pt-4 border-t border-black/[0.06] flex flex-wrap gap-1.5">
-                {organizer.interests.map((tag) => (
-                  <span key={tag} className="text-[11px] font-mono text-[#5A5553] bg-[#ECE7E1] px-2.5 py-0.5 rounded-full">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {organizer.interests && organizer.interests.length > 0 && (
+                <div className="px-8 pb-7 pt-4 border-t border-black/[0.06] flex flex-wrap gap-1.5">
+                  {organizer.interests.map((tag) => (
+                    <span key={tag} className="text-[11px] font-mono text-[#5A5553] bg-[#ECE7E1] px-2.5 py-0.5 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -385,15 +405,31 @@ export const HomePage: React.FC = () => {
           {departmentLeads.map((lead) => (
             <div
               key={lead.id}
-              className="p-6 rounded-[24px] border border-black/[0.07] bg-white shadow-sm space-y-2.5"
+              className="group rounded-[24px] border border-black/[0.07] bg-white shadow-sm overflow-hidden flex flex-col justify-between"
             >
-              <div className="space-y-0.5">
-                <h4 className="text-base font-bold text-[#252122]">{lead.name}</h4>
-                <div className="text-xs font-semibold text-[#7F52FF]">{lead.role}</div>
+              {lead.photo && (
+                <div className="p-2.5 pb-0">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#ECE7E1]">
+                    <img
+                      src={lead.photo}
+                      alt={`${lead.name} — ${lead.role}`}
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${
+                        lead.photoPosition || 'object-top'
+                      } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="p-6 space-y-2.5">
+                <div className="space-y-0.5">
+                  <h4 className="text-base font-bold text-[#252122]">{lead.name}</h4>
+                  <div className="text-xs font-semibold text-[#7F52FF]">{lead.role}</div>
+                </div>
+                <p className="text-xs text-[#5A5553] leading-relaxed line-clamp-2">
+                  {lead.bio}
+                </p>
               </div>
-              <p className="text-xs text-[#5A5553] leading-relaxed line-clamp-2">
-                {lead.bio}
-              </p>
             </div>
           ))}
         </div>
@@ -417,7 +453,7 @@ export const HomePage: React.FC = () => {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LEARNING_PATHS.slice(0, 3).map((path) => (
             <div
               key={path.id}
