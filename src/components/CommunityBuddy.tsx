@@ -26,7 +26,7 @@ export function CommunityBuddy() {
         <button aria-label="Close buddy" onClick={() => { setOpen(false); trigger.current?.focus(); }}><X size={18}/></button>
       </div>
       <p>Where are we going today?</p>
-      {[['Flappy Kotlin','/flappy-kotlin'],['Kotlin Bird','/kotlin-bird'],['Learn Kotlin','/learn'],['Explore events','/events'],['Join the community','/join']].map(([label,path]) =>
+      {[['Flappy Kotlin','/flappy-kotlin'],['Learn Kotlin','/learn'],['Explore events','/events'],['Join the community','/join']].map(([label,path]) =>
         <Link key={path} to={path} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={16}/></Link>)}
     </section>}
     <button ref={trigger} className="buddy-trigger" aria-label={open ? 'Close Pune buddy' : 'Open Pune buddy'}

@@ -435,23 +435,3 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
   .buddy {right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
   .buddy-trigger {width:56px;height:62px;border-radius:16px}
 }
-
-.games-menu {position:relative}
-.games-menu summary {display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;list-style:none}
-.games-menu summary::-webkit-details-marker {display:none}
-.games-menu[open] summary svg {transform:rotate(180deg)}
-.games-menu-links {
-  position:absolute;
-  top:calc(100% + 12px);
-  right:0;
-  min-width:160px;
-  padding:6px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  box-shadow:var(--lift);
-}
-.games-menu-links a {display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;white-space:nowrap}
-.games-menu-links a:hover,.games-menu-links a.active {background:var(--tile)}
-.games-menu-mobile summary {min-height:44px;padding:8px 16px;justify-content:space-between;font-size:14px;font-weight:500}
-.games-menu-mobile .games-menu-links {position:static;margin:0 8px 8px;box-shadow:none}
