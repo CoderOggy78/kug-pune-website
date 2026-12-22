@@ -1,169 +1,35 @@
 import { PageIntro } from '../components/PageIntro';
 import React, { useState } from 'react';
 import { CORE_TEAM, TeamMember } from '../data/team';
-import { Search, Star, Linkedin, Github, Globe, ArrowUpRight, Award } from 'lucide-react';
+import { Search, Star, Linkedin } from 'lucide-react';
 
-const MemberCard: React.FC<{ member: TeamMember; featured?: boolean }> = ({
-  member,
-  featured = false,
-}) => {
-  const hasSocials =
-    Boolean(member.linkedin) ||
-    Boolean(member.github) ||
-    Boolean(member.website) ||
-    Boolean(member.socialLinks && member.socialLinks.length > 0);
+const MemberCard: React.FC<{ member: TeamMember; featured?: boolean }> = ({ member, featured = false }) => {
+  const profile = member.linkedin || member.socials?.linkedin ||
+    member.socialLinks?.find(link => link.url.includes('linkedin.com'))?.url;
+  const searchUrl = 'https://www.linkedin.com/search/results/people/?keywords=' +
+    encodeURIComponent(member.name + ' Kotlin Pune');
 
   return (
-    <article
-      className={`person group rounded-[28px] border transition-[color,background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:-translate-y-0.5 ${
-        featured || member.isOrganizer
-          ? 'border-[#4f5d90]/25 bg-white hover:border-[#4f5d90]/45'
-          : 'border-black/[0.08] bg-white hover:border-black/[0.18]'
-      }`}
-    >
-      <div>
-        {/* Member Photograph (rendered only when real photo is supplied) */}
-        {member.photo && (
-          <div className="p-3 pb-0">
-            <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-[#ecebe5]">
-              <img
-                src={member.photo}
-                alt={`${member.name} — ${member.role}`}
-                loading="lazy"
-                className={`w-full h-full object-cover ${
-                  member.photoPosition || 'object-top'
-                } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-              />
-              <span className="person-tag" aria-hidden="true"><i className="k-mark"/>{member.department}</span>
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
+    <article className={`person overflow-hidden rounded-2xl border bg-white shadow-sm ${featured ? 'border-[#4f5d90]/25' : 'border-black/[0.08]'}`}>
+      <div className="team-photo">
+        {member.photo ? (
+          <img src={member.photo} alt={member.name} loading="lazy"
+            className={member.photoPosition || 'object-top'} />
+        ) : (
+          <span aria-label="No photo available">{member.name.split(' ').map(part => part[0]).slice(0,2).join('')}</span>
         )}
-
-        {/* Identity & Bio */}
-        <div className="p-7 space-y-3.5">
-          <div className="space-y-1">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="text-lg sm:text-xl font-semibold text-[#222324] tracking-tight">
-                {member.name}
-              </h3>
-              {member.isOrganizer ? (
-                <span className="shrink-0 text-xs font-semibold  text-[#4f5d90] bg-[#4f5d90]/10 px-2.5 py-0.5 rounded-full">
-                  Organizer
-                </span>
-              ) : member.isLead ? (
-                <span className="shrink-0 text-xs font-semibold  text-[#222324] bg-[#ecebe5] px-2.5 py-0.5 rounded-full">
-                  Lead
-                </span>
-              ) : null}
-            </div>
-            <div className="text-xs font-semibold text-[#4f5d90]">{member.role}</div>
-            <div className="text-xs font-mono text-[#76716E]">{member.department}</div>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#626367] leading-relaxed">
-            {member.bio}
-          </p>
-
-          {/* Selective Achievements */}
-          {member.achievements && member.achievements.length > 0 && (
-            <div className="pt-1 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-mono  text-[#76716E]">
-                <Award size={12} className="text-[#FF6E00]" />
-                <span>Highlights</span>
-              </div>
-              <ul className="space-y-1">
-                {member.achievements.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="text-xs text-[#222324] flex items-start gap-2 leading-snug"
-                  >
-                    <span className="text-[#4f5d90] mt-1 text-[8px]" aria-hidden="true">
-                      ◆
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
       </div>
-
-      {/* Footer: Interests & Verified Social Links */}
-      {((member.interests && member.interests.length > 0) || hasSocials) && (
-        <div className="px-7 pb-6 pt-4 border-t border-black/[0.06] space-y-3">
-          {member.interests && member.interests.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {member.interests.map((interest) => (
-                <span
-                  key={interest}
-                  className="text-xs font-mono text-[#626367] bg-[#ecebe5] px-2.5 py-0.5 rounded-full"
-                >
-                  {interest}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {hasSocials && (
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {member.linkedin && (
-                <a
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} on LinkedIn`}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#ecebe5] text-[#222324] hover:bg-[#222324] hover:text-[#f9f9f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4f5d90]"
-                >
-                  <Linkedin size={12} />
-                  <span>LinkedIn</span>
-                </a>
-              )}
-              {member.github && (
-                <a
-                  href={member.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} on GitHub`}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#ecebe5] text-[#222324] hover:bg-[#222324] hover:text-[#f9f9f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4f5d90]"
-                >
-                  <Github size={12} />
-                  <span>GitHub</span>
-                </a>
-              )}
-              {member.website && (
-                <a
-                  href={member.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} personal website`}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#ecebe5] text-[#222324] hover:bg-[#222324] hover:text-[#f9f9f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4f5d90]"
-                >
-                  <Globe size={12} />
-                  <span>Website</span>
-                </a>
-              )}
-              {member.socialLinks?.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} — ${link.label}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full bg-[#ecebe5] text-[#222324] hover:bg-[#222324] hover:text-[#f9f9f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4f5d90]"
-                >
-                  <span>{link.label}</span>
-                  <ArrowUpRight size={11} />
-                </a>
-              ))}
-            </div>
-          )}
+      <div className="team-identity">
+        <div>
+          <h3>{member.name}</h3>
+          <p>{member.role}</p>
         </div>
-      )}
+        <a href={profile || searchUrl} target="_blank" rel="noopener noreferrer"
+          aria-label={profile ? `${member.name} on LinkedIn` : `Search LinkedIn for ${member.name}`}
+          title={profile ? 'LinkedIn profile' : 'Search LinkedIn'}>
+          <Linkedin size={17}/>
+        </a>
+      </div>
     </article>
   );
 };

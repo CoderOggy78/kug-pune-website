@@ -30,6 +30,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 1. Community Organizers & Top Leadership
   {
     id: 'vishwanath-barve',
+    linkedin: 'https://www.linkedin.com/in/vishwanath-barve-151146323/',
     name: 'Vishwanath Barve',
     role: 'Community Organizer and Lead',
     department: 'Organizers',
@@ -49,6 +50,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'sahil-jadhav',
+    linkedin: 'https://www.linkedin.com/in/sahil-jadhav-56114738a/',
     name: 'Sahil Jadhav',
     role: 'Co-Organizer',
     department: 'Organizers',
@@ -66,6 +68,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'shravan-shidruk',
+    linkedin: 'https://www.linkedin.com/in/shravanshidruk/',
     name: 'Shravan Shidruk',
     role: 'Co-Organizer',
     department: 'Organizers',
@@ -85,6 +88,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 2. Department Leads
   {
     id: 'prajwal-tupe',
+    linkedin: 'https://www.linkedin.com/in/prajwal-tupe-8545a5311/',
     name: 'Prajwal Tupe',
     role: 'Community Management Lead',
     department: 'Leadership',
@@ -100,6 +104,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'viraj-jamdhade',
+    linkedin: 'https://www.linkedin.com/in/viraj-jamdhade9420/',
     name: 'Viraj Jamdhade',
     role: 'Technical Team Lead',
     department: 'Leadership',
@@ -117,6 +122,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'anubhav-anand',
+    linkedin: 'https://www.linkedin.com/in/anubhav-anand-a72870350/',
     name: 'Anubhav Anand',
     role: 'Social Media Team Lead',
     department: 'Leadership',
@@ -133,6 +139,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'madhura-katre',
+    linkedin: 'https://www.linkedin.com/in/madhura-katre-2164a037b/',
     name: 'Madhura Katre',
     role: 'Acting Lead',
     department: 'Leadership',
@@ -151,6 +158,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 3. Technical Team Members
   {
     id: 'swagat-chougule',
+    linkedin: 'https://www.linkedin.com/in/swagat-chougule-a099b5347/',
     name: 'Swagat Chougule',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -166,6 +174,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'akshay-jadhav',
+    linkedin: 'https://www.linkedin.com/in/akshay-jadhav-9121471b9/',
     name: 'Akshay Jadhav',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -181,6 +190,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'mohit-fegade',
+    linkedin: 'https://www.linkedin.com/in/mohitfegade777/',
     name: 'Mohit Fegade',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -196,6 +206,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'disha-pure',
+    linkedin: 'https://www.linkedin.com/in/disha-pure-96b43b354/',
     name: 'Disha Pure',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -211,6 +222,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'om-dangi',
+    linkedin: 'https://www.linkedin.com/in/omdangi250107/',
     name: 'Om Dangi',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -226,6 +238,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'sara-tamboli',
+    linkedin: 'https://www.linkedin.com/in/sarah-tamboli-6073123a3/',
     name: 'Sara Tamboli',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -236,6 +249,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'rucha-katte',
+    linkedin: 'https://www.linkedin.com/in/rucha-katte-73167b314/',
     name: 'Rucha Katte',
     role: 'Technical Team Member',
     department: 'Technical Team',
@@ -253,6 +267,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 4. Community Management Team Members
   {
     id: 'kartik-wadalkar',
+    linkedin: 'https://www.linkedin.com/in/kartik-wadalkar-7a3992395/',
     name: 'Kartik Wadalkar',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -268,6 +283,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'parth-mane',
+    linkedin: 'https://www.linkedin.com/in/parth-mane-b28287367/',
     name: 'Parth Mane',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -283,6 +299,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'rohit-suryawanshi',
+    linkedin: 'https://www.linkedin.com/in/rohit-suryawanshi-17333b38a/',
     name: 'Rohit Suryawanshi',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -298,6 +315,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'bishal-saha',
+    linkedin: 'https://www.linkedin.com/in/bishal-saha-iitj/',
     name: 'Bishal Saha',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -313,6 +331,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'krishna-jadhav',
+    linkedin: 'https://www.linkedin.com/in/krishnajadhav29/',
     name: 'Krishna Jadhav',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -328,6 +347,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'rehan-shaikh',
+    linkedin: 'https://www.linkedin.com/in/rehanshaikh2702/',
     name: 'Rehan Shaikh',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -343,6 +363,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'udayan-dusane',
+    linkedin: 'https://www.linkedin.com/in/udayan-dusane-447612291/',
     name: 'Udayan Dusane',
     role: 'Community Management Member',
     department: 'Community Management',
@@ -360,6 +381,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 5. Social Media & Outreach Team Members
   {
     id: 'aditi-gore',
+    linkedin: 'https://www.linkedin.com/in/aditi-gore-b8a0a5364/',
     name: 'Aditi Gore',
     role: 'Social Media Core Team Member',
     department: 'Social Media',
@@ -375,6 +397,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'samruddhi-lavale',
+    linkedin: 'https://www.linkedin.com/in/samruddhi-lavale-8b1117412/',
     name: 'Samruddhi Lavale',
     role: 'Social Media Team Member',
     department: 'Social Media',
@@ -385,6 +408,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'om-kodilkar',
+    linkedin: 'https://www.linkedin.com/in/omkodilkar/',
     name: 'Om Kodilkar',
     role: 'Social Media Core Member',
     department: 'Social Media',
@@ -400,6 +424,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'pranav-awate',
+    linkedin: 'https://www.linkedin.com/in/pranav-awate-792564428/',
     name: 'Pranav Awate',
     role: 'Social Media Team Member',
     department: 'Social Media',
@@ -416,6 +441,7 @@ export const CORE_TEAM: TeamMember[] = [
   // 6. Assistive Core Team Members
   {
     id: 'manaswi-mahurkar',
+    linkedin: 'https://www.linkedin.com/in/manaswi-mahurkar-84b387316/',
     name: 'Manaswi Mahurkar',
     role: 'Assistive Core Team Member',
     department: 'Assistive Core Team',
@@ -430,6 +456,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'kirti-chormale',
+    linkedin: 'https://www.linkedin.com/in/kirti-chormale-152a0b242/',
     name: 'Kirti Chormale',
     role: 'Assistive Core Team Member',
     department: 'Assistive Core Team',
@@ -445,6 +472,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'mansi-tanna',
+    linkedin: 'https://www.linkedin.com/in/mansitanna15/',
     name: 'Mansi Tanna',
     role: 'Assistive Core Team Member',
     department: 'Assistive Core Team',
@@ -460,6 +488,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'parth-mangire',
+    linkedin: 'https://www.linkedin.com/in/parth-mangire/',
     name: 'Parth Mangire',
     role: 'Assistive Core Team Member',
     department: 'Assistive Core Team',
@@ -475,6 +504,7 @@ export const CORE_TEAM: TeamMember[] = [
   },
   {
     id: 'manvi-mittal',
+    linkedin: 'https://www.linkedin.com/in/manvi-mittal-18671936b/',
     name: 'Manvi Mittal',
     role: 'Assistive Core Team Member',
     department: 'Assistive Core Team',

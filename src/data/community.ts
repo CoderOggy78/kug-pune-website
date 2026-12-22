@@ -46,7 +46,7 @@ export const COMMUNITY_INFO = {
     linkedin: 'https://www.linkedin.com/company/kotlin-user-group-pune',
     instagram: 'https://www.instagram.com/kugpune?avpt=MXJpeXBxbnR0bzM5bg%3D%3D',
     github: 'https://github.com/kugpune',
-    email: 'contact@kugpune.org',
+    email: 'vishwanathbarve1@gmail.com',
     hack2skillEvent: 'https://hack2skill.com/event/promptwars-x-kotlin-user-group-pune',
   } as CommunityLinks,
   values: [

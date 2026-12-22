@@ -8,7 +8,13 @@ const {links} = COMMUNITY_INFO;
 export function Footer(){
   return <footer className="closing">
     <Mosaic/>
-    <Link className="signature" to="/"><CommunityLogo/>KUG Pune</Link>
+    <Link className="signature" to="/">
+      <CommunityLogo/>
+      <span className="signature-type">
+        <span>Kotlin User Group Pune</span>
+        <code aria-hidden="true">val community = "Pune"</code>
+      </span>
+    </Link>
     <div className="closing-card">
       <div><h3>Community</h3>
         <Link to="/about">About us</Link>

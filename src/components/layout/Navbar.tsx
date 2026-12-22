@@ -1,7 +1,7 @@
 import { CommunityLogo } from '../common/CommunityLogo';
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { Menu, ChevronDown, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,6 +45,11 @@ export const Navbar: React.FC = () => {
     { name: 'Team', path: '/team' },
   ];
 
+  const games = [
+    { name: 'Flappy Kotlin', path: '/flappy-kotlin' },
+    { name: 'Kotlin Bird', path: '/kotlin-bird' },
+  ];
+
   return (
     <header className="fixed top-4 inset-x-0 mx-auto max-w-[1112px] z-50 px-4">
       <div className="top-bar">
@@ -57,10 +62,28 @@ export const Navbar: React.FC = () => {
             <NavLink to="/learn" onClick={() => setMobileMenuOpen(false)}>Learn</NavLink>
           </div>
         </div>
-        <nav className="hidden lg:flex gap-7">
+        <nav className="hidden lg:flex items-center gap-4">
           {navLinks.filter(link => !['/', '/learn'].includes(link.path)).map(link => (
             <NavLink key={link.path} to={link.path}>{link.name}</NavLink>
           ))}
+          <details className="games-menu" key={location.pathname}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={event => {
+              if (event.key === 'Escape') {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }
+            }}>
+            <summary>Kotlin Games <ChevronDown size={14}/></summary>
+            <div className="games-menu-links">
+              {games.map(game => <NavLink key={game.path} to={game.path} onClick={event => {
+                const disclosure = event.currentTarget.closest('details');
+                if (disclosure) disclosure.open = false;
+              }}>{game.name}</NavLink>)}
+            </div>
+          </details>
         </nav>
 
         {/* Right Action Buttons */}
@@ -124,6 +147,13 @@ export const Navbar: React.FC = () => {
               </Link>
             );
           })}
+          <details className="games-menu games-menu-mobile">
+            <summary>Kotlin Games <ChevronDown size={14}/></summary>
+            <div className="games-menu-links">
+              {games.map(game => <NavLink key={game.path} to={game.path}
+                onClick={() => setMobileMenuOpen(false)}>{game.name}</NavLink>)}
+            </div>
+          </details>
           <div className="pt-2 border-t border-black/[0.06]">
             <Link
               to="/join"

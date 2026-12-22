@@ -372,3 +372,86 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .route-light {display:none}
 }
+
+.team-photo {aspect-ratio:1;overflow:hidden;background:var(--tile);display:grid;place-items:center}
+.team-photo img {width:100%;height:100%;object-fit:cover}
+.team-photo span {font:500 48px var(--display);color:var(--muted)}
+.team-identity {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+.team-identity h3 {font:500 20px/1.3 var(--display);color:#222324}
+.team-identity p {font-size:14px;color:#626367;margin-top:4px}
+.team-identity a {display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;color:#4f5d90;background:#ecebe5}
+.team-identity a:hover {background:#222324;color:white}
+.dark .team-identity h3 {color:var(--ink)}
+.dark .team-identity p {color:var(--muted)}
+
+.signature {font-size:clamp(32px,6.5vw,104px);max-width:94%;text-align:center}
+.signature span {line-height:1.08}
+@media(max-width:700px){
+  .signature {font-size:clamp(24px,6.1vw,44px);gap:8px}
+}
+
+/* Footer wordmark */
+.closing {padding-top:clamp(64px,8vw,128px)}
+.signature {
+  position:relative;
+  gap:clamp(16px,2vw,32px);
+  margin:0 auto clamp(32px,4vw,64px);
+  padding-inline:12px;
+  letter-spacing:-.045em;
+}
+.signature .community-logo {width:clamp(56px,7vw,112px)}
+.signature-type {display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}
+.signature-type > span {font-family:var(--display);font-weight:600}
+.signature-type code {
+  font:500 clamp(12px,1.3vw,20px)/1.4 'JetBrains Mono',monospace;
+  letter-spacing:0;
+  color:#4f5d90;
+}
+.dark .signature-type code {color:#b6c6ff}
+@media(max-width:700px){
+  .closing {padding-top:48px}
+  .signature {gap:12px;font-size:clamp(24px,6vw,40px);margin-bottom:32px}
+  .signature .community-logo {width:44px}
+  .signature-type {gap:4px}
+  .signature-type code {font-size:11px}
+}
+
+.buddy {position:fixed;right:20px;bottom:20px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.buddy-trigger {
+  width:64px;
+  height:72px;
+  background:#080808 url('/assets/pune-buddy.png') center bottom / 335% auto no-repeat;
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--lift);
+}
+.buddy-panel {width:min(280px,calc(100vw - 40px));padding:20px;border-radius:18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--lift)}
+.buddy-heading {display:flex;justify-content:space-between;align-items:center;font:500 20px var(--display)}
+.buddy-heading button {display:grid;place-items:center;width:32px;height:32px}
+.buddy-panel p {color:var(--muted);font-size:14px;margin:4px 0 12px}
+.buddy-panel a {display:flex;align-items:center;justify-content:space-between;padding:10px 8px;border-radius:8px;font-size:14px}
+.buddy-panel a:hover {background:var(--tile)}
+@media(max-width:700px){
+  .buddy {right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  .buddy-trigger {width:56px;height:62px;border-radius:16px}
+}
+
+.games-menu {position:relative}
+.games-menu summary {display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;list-style:none}
+.games-menu summary::-webkit-details-marker {display:none}
+.games-menu[open] summary svg {transform:rotate(180deg)}
+.games-menu-links {
+  position:absolute;
+  top:calc(100% + 12px);
+  right:0;
+  min-width:160px;
+  padding:6px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--lift);
+}
+.games-menu-links a {display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.games-menu-links a:hover,.games-menu-links a.active {background:var(--tile)}
+.games-menu-mobile summary {min-height:44px;padding:8px 16px;justify-content:space-between;font-size:14px;font-weight:500}
+.games-menu-mobile .games-menu-links {position:static;margin:0 8px 8px;box-shadow:none}
