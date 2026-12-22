@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
   target,
   rel,
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-full transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#7F52FF]/40 disabled:opacity-50 select-none';
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-full transition-[color,background-color,border-color,box-shadow,transform] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#4f5d90]/40 disabled:opacity-50 select-none';
 
   const sizeStyles = {
     sm: 'text-xs px-4 py-2 h-9 gap-1.5',
@@ -33,11 +33,11 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-[#252122] text-[#F4F0EC] hover:bg-black transition-transform hover:-translate-y-0.5 shadow-sm',
-    secondary: 'bg-[#FFFFFF] text-[#252122] border border-black/[0.09] hover:bg-[#ECE7E1] transition-transform hover:-translate-y-0.5 shadow-sm',
-    outline: 'bg-transparent text-[#252122] border border-black/[0.15] hover:bg-black/[0.04]',
-    ghost: 'text-[#5A5553] hover:text-[#252122] hover:bg-black/[0.04]',
-    accent: 'bg-[#7F52FF] text-white hover:bg-[#6C3EF8] shadow-sm',
+    primary: 'bg-[#222324] text-[#f9f9f5] hover:bg-black transition-transform hover:-translate-y-0.5 shadow-sm',
+    secondary: 'bg-[#FFFFFF] text-[#222324] border border-black/[0.09] hover:bg-[#ecebe5] transition-transform hover:-translate-y-0.5 shadow-sm',
+    outline: 'bg-transparent text-[#222324] border border-black/[0.15] hover:bg-black/[0.04]',
+    ghost: 'text-[#626367] hover:text-[#222324] hover:bg-black/[0.04]',
+    accent: 'bg-[#4f5d90] text-white hover:bg-[#6C3EF8] shadow-sm',
   };
 
   const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

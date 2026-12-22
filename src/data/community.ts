@@ -19,6 +19,21 @@ export interface CommunityLinks {
   hack2skillEvent: string;
 }
 
+export const KCD_PUNE = {
+  id: 'kcd-pune-2027',
+  title: 'Kubernetes Community Days Pune 2027',
+  organizer: 'Cloud Native Pune',
+  role: 'Community Partner',
+  status: 'active' as const,
+  url: 'https://kcdpune.com/',
+  registerUrl: 'https://konfhub.com/kcd-pune-2027',
+  logo: '/assets/kcd-pune-2027.webp',
+  date: '13 February 2027',
+  venue: "Marigold Banquets ’N’ Conventions, Pune",
+  discount: 'KOTLIN10',
+  description: 'Join Cloud Native Pune for a day of Kubernetes, cloud native technology, open source and AI.',
+};
+
 export const COMMUNITY_INFO = {
   name: 'Kotlin Pune User Group',
   shortName: 'KUG Pune',
@@ -91,6 +106,7 @@ export const COMMUNITY_INFO = {
     },
   ],
   partnerships: [
+    KCD_PUNE,
     {
       id: 'winter-of-code-6',
       title: 'Winter of Code 6.0',

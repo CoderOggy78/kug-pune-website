@@ -21,7 +21,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language = 'kotlin',
       {filename && (
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] bg-[#141722] text-xs text-[#9CA3AF]">
           <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#7F52FF]"></span>
+            <span className="w-2 h-2 rounded-full bg-[#4f5d90]"></span>
             {filename}
           </span>
           <span className="text-[11px] text-[#6B7280] uppercase tracking-wider">{language}</span>

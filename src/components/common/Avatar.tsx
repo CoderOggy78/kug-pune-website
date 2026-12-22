@@ -41,10 +41,10 @@ export const Avatar: React.FC<AvatarProps> = ({ name, src, size = 'md' }) => {
   const initials = getInitials(name);
   const colorIndex = (name.charCodeAt(0) + (name.charCodeAt(1) || 0)) % 4;
   const gradientStyles = [
-    'from-[#7F52FF]/20 to-[#C711E1]/20 text-[#C711E1]',
+    'from-[#4f5d90]/20 to-[#C711E1]/20 text-[#C711E1]',
     'from-[#1F2937] to-[#111827] text-[#9CA3AF]',
-    'from-[#7F52FF]/25 to-[#1F2937] text-[#7F52FF]',
-    'from-[#FF6E00]/20 to-[#7F52FF]/20 text-[#FF6E00]',
+    'from-[#4f5d90]/25 to-[#1F2937] text-[#4f5d90]',
+    'from-[#FF6E00]/20 to-[#4f5d90]/20 text-[#FF6E00]',
   ][colorIndex];
 
   return (

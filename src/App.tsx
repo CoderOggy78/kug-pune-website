@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -17,18 +17,30 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('enter');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin: '0px 0px -5%'});
+    document.querySelectorAll('.home-sections > section, .interior > div > *, .signature, .closing-card')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
   }, [pathname]);
 
   return null;
 }
 
-export const App: React.FC = () => {
+function Site() {
+  const { pathname } = useLocation();
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#EBE6E0] text-[#252122] transition-colors duration-200">
+      <div className="min-h-screen flex flex-col bg-[#f9f9f5] text-[#222324] transition-colors duration-200">
         <Navbar />
-        <main className="flex-1">
+        <main className={pathname === '/' ? 'flex-1' : 'flex-1 interior'}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
@@ -42,6 +54,8 @@ export const App: React.FC = () => {
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   );
 };
+
+export const App = () => <BrowserRouter><Site /></BrowserRouter>;

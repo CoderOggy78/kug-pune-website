@@ -1,6 +1,6 @@
+import { PageIntro, Cover } from '../components/PageIntro';
 import React, { useState } from 'react';
 import { RESOURCES_DATA } from '../data/resources';
-import { Badge } from '../components/common/Badge';
 import { Search, ExternalLink } from 'lucide-react';
 
 export const ResourcesPage: React.FC = () => {
@@ -39,18 +39,9 @@ export const ResourcesPage: React.FC = () => {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-12 text-left">
-      
-      {/* Header */}
-      <div className="space-y-4 max-w-3xl">
-        <Badge variant="accent">CURATED LIBRARY</Badge>
-        <h1 className="text-4xl sm:text-6xl font-bold text-[#252122] tracking-tight">
-          Verified Kotlin Resources & Tooling.
-        </h1>
-        <p className="text-base sm:text-lg text-[#5A5553] leading-relaxed">
-          High-signal materials curated by the KUG Pune engineering team. Hand-tested documentation, lecture series, architectural repositories, and books.
-        </p>
-      </div>
+    <div className="view-resources max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-12 text-left">
+
+      <PageIntro page="resources" title="Kotlin resources and tools">Explore documentation, playgrounds, books and open source projects selected by the KUG Pune team.</PageIntro>
 
       {/* Search and Filters Bar */}
       <div className="space-y-4">
@@ -63,7 +54,7 @@ export const ResourcesPage: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by topic, keyword, or book title..."
-              className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#252122] placeholder-[#76716E] focus:outline-none focus:border-[#252122] shadow-sm"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#222324] placeholder-[#76716E] focus:outline-none focus:border-[#222324] shadow-sm"
             />
           </div>
 
@@ -72,7 +63,7 @@ export const ResourcesPage: React.FC = () => {
             <select
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value)}
-              className="w-full px-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#5A5553] focus:outline-none focus:border-[#252122] shadow-sm"
+              className="w-full px-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#626367] focus:outline-none focus:border-[#222324] shadow-sm"
             >
               <option value="All">All Difficulties</option>
               <option value="Beginner">Beginner</option>
@@ -90,8 +81,8 @@ export const ResourcesPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#252122] text-[#F4F0EC] shadow-sm'
-                  : 'text-[#5A5553] hover:text-[#252122] hover:bg-black/[0.04]'
+                  ? 'bg-[#222324] text-[#f9f9f5] shadow-sm'
+                  : 'text-[#626367] hover:text-[#222324] hover:bg-black/[0.04]'
               }`}
             >
               {cat}
@@ -110,19 +101,20 @@ export const ResourcesPage: React.FC = () => {
         {filteredResources.map((res) => (
           <div
             key={res.id}
-            className="p-8 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-all flex flex-col justify-between space-y-5 shadow-sm group hover:-translate-y-1"
+            className="resource-card p-8 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-[color,background-color,border-color,box-shadow,transform] flex flex-col justify-between space-y-5 shadow-sm group hover:-translate-y-1"
           >
             <div className="space-y-3">
+              <Cover variant={categories.indexOf(res.category)} label={res.resourceType}/>
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-[#7F52FF] bg-[#7F52FF]/10 px-3 py-1 rounded-full">
-                  {res.resourceType}
+                <span className="text-xs font-semibold text-[#4f5d90]">
+                  {res.category}
                 </span>
-                <span className="text-[11px] font-mono text-[#76716E]">
+                <span className="text-xs font-mono text-[#76716E]">
                   {res.difficulty}
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold text-[#252122] leading-snug">
+              <h3 className="text-lg font-semibold text-[#222324] leading-snug">
                 {res.name}
               </h3>
 
@@ -130,7 +122,7 @@ export const ResourcesPage: React.FC = () => {
                 by {res.authorOrPublisher}
               </div>
 
-              <p className="text-xs sm:text-sm text-[#5A5553] leading-relaxed line-clamp-3">
+              <p className="text-xs sm:text-sm text-[#626367] leading-relaxed line-clamp-3">
                 {res.description}
               </p>
             </div>
@@ -140,7 +132,7 @@ export const ResourcesPage: React.FC = () => {
                 {res.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-mono text-[#76716E] bg-[#ECE7E1] px-2 py-0.5 rounded-full"
+                    className="text-xs font-mono text-[#76716E] bg-[#ecebe5] px-2 py-0.5 rounded-full"
                   >
                     #{tag}
                   </span>
@@ -151,7 +143,7 @@ export const ResourcesPage: React.FC = () => {
                 href={res.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black text-xs font-semibold flex items-center justify-between transition-colors shadow-sm"
+                className="w-full py-2.5 px-4 rounded-full bg-[#222324] text-[#f9f9f5] hover:bg-black text-xs font-semibold flex items-center justify-between transition-colors shadow-sm"
               >
                 <span>Visit Resource</span>
                 <ExternalLink size={13} className="opacity-80" />

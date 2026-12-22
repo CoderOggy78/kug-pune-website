@@ -1,491 +1,106 @@
-import React from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  ExternalLink
-} from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { COMMUNITY_INFO } from '../data/community';
 import { CORE_TEAM } from '../data/team';
-import { LEARNING_PATHS } from '../data/learn';
-import { HeroWorkbench } from '../components/home/HeroWorkbench';
-import { MarqueeTicker } from '../components/home/MarqueeTicker';
-import { Badge } from '../components/common/Badge';
-import { Button } from '../components/common/Button';
+import { PuneHero } from '../components/home/PuneHero';
+import { Walkthrough } from '../components/home/Walkthrough';
+import { Conference } from '../components/Conference';
 
-export const HomePage: React.FC = () => {
-  const organizers = CORE_TEAM.filter(m => m.department === 'Organizers');
-  const departmentLeads = CORE_TEAM.filter(m => m.department === 'Leadership');
+const topics = [
+  ['Kotlin basics','fun', '/learn?topic=fundamentals'],
+  ['Android apps','@Composable','/learn?topic=android-development'],
+  ['Multiplatform','KMP','/learn?topic=kmp'],
+  ['Coroutines & Flow','suspend','/learn?topic=coroutines'],
+  ['Competitive programming','O(log n)','/learn?topic=collections'],
+  ['Server-side Kotlin','Ktor','/resources']
+];
 
-  return (
-    <div className="space-y-16 sm:space-y-24 pb-20 pt-20 sm:pt-28">
-      
-      {/* SECTION: HERO (JAMIE WINDELL EDITORIAL STYLE) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center text-left">
-          
-          {/* Left Column: Asymmetrical Editorial Copy */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBE6E0] border border-black/[0.08] text-xs font-medium text-[#252122]">
-              <span className="w-2 h-2 rounded-full bg-[#7F52FF]"></span>
-              <span>Official Kotlin User Group Pune</span>
-            </div>
-
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#252122] leading-[1.04]">
-                Developers,<br />
-                your best ideas deserve<br />
-                <span className="text-[#7F52FF]">modern engineering</span>.
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#5A5553] leading-relaxed max-w-xl font-normal">
-                Where Pune Builds with Kotlin. Led by local organizers and engineers, we bring together developers, Android architects, and student builders to explore idiomatic code, reactive flows, and multiplatform systems.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button href={COMMUNITY_INFO.links.whatsapp} size="lg" variant="primary">
-                <span>Join the Community</span>
-                <ArrowRight size={16} />
-              </Button>
-              <Button to="/learn" size="lg" variant="secondary">
-                <span>Explore Curriculums</span>
-              </Button>
-            </div>
-          </div>
-
-          {/* Right Column: Interactive Technical Workbench Card */}
-          <div className="lg:col-span-5 w-full flex items-center">
-            <HeroWorkbench />
-          </div>
-
+function Gallery(){
+  return <section className="gallery">
+    <h2>What will you build?</h2>
+    <div className="topic-grid">
+      {topics.map(([name,tag,path],i)=><Link key={name} to={path}>
+        <div className={'print print-'+i}>
+          <svg viewBox="0 0 660 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {Array.from({length:46},(_,n)=>{
+              const offset = n*10;
+              switch(i){
+                case 0:return <path key={n} d={`M${200+offset} -10l-190 185 190 185`}/>;
+                case 1:return <rect key={n} x="220" y="60" width="220" height="230" rx="52" transform={`rotate(${n*3} 330 175) translate(0 ${n*1.3})`}/>;
+                case 2:return <path key={n} d={`M330 ${-180+offset}l200 110-200 110-200-110Z`}/>;
+                case 3:return <path key={n} d={`M-10 ${offset}Q160 -90 330 ${170+n*2}T690 ${offset-180}`}/>;
+                case 4:return <ellipse key={n} cx="330" cy="175" rx={80+4*n} ry="105" transform={`rotate(${n*4} 330 175)`}/>;
+                default:return <circle key={n} cx={260+n*3} cy={185-n} r={n*4}/>;
+              }
+            })}
+          </svg>
+          <div className="frost"><i className="k-mark"/><p>{COMMUNITY_INFO.focusAreas[i].description}</p>Explore <ArrowUpRight size={16}/></div>
         </div>
-      </section>
-
-      {/* MARQUEE RUNNING TICKER */}
-      <MarqueeTicker />
-
-      {/* SECTION: COMMUNITY INTRODUCTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <div className="rounded-[32px] border border-black/[0.08] bg-white p-8 sm:p-14 shadow-sm relative overflow-hidden">
-          <div className="max-w-3xl space-y-6">
-            <Badge variant="accent">COMMUNITY PURPOSE</Badge>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight leading-snug">
-              An authentic engineering space for developers who care about code craft.
-            </h2>
-            <div className="space-y-4 text-sm sm:text-base text-[#5A5553] leading-relaxed">
-              <p>
-                Kotlin Pune User Group (KUG Pune) was established to provide Pune's expansive technology ecosystem with a dedicated, high-signal developer forum. Pune is home to top engineering colleges and major software campuses, yet developers often lacked a focused venue centered on Kotlin language internals and modern mobile architecture.
-              </p>
-              <p>
-                We run regular meetups, hands-on workshops, algorithmic ICPC pre-regional drills, and hackathon sprints. Free from corporate marketing, focused purely on practical technical exchange.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-black/[0.06]">
-              <div className="space-y-1">
-                <div className="text-xs uppercase font-mono text-[#76716E]">Organizers</div>
-                <div className="text-sm font-semibold text-[#252122]">Community-Led</div>
-              </div>
-              <div className="space-y-1">
-                <div className="text-xs uppercase font-mono text-[#76716E]">Audience</div>
-                <div className="text-sm font-semibold text-[#252122]">Students & Engineers</div>
-              </div>
-              <div className="space-y-1">
-                <div className="text-xs uppercase font-mono text-[#76716E]">Cost</div>
-                <div className="text-sm font-semibold text-[#252122]">100% Free & Open</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION: BACKED BY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-        <div className="space-y-2 max-w-2xl">
-          <Badge variant="accent">ECOSYSTEM SUPPORT</Badge>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-            Backed by Ecosystem Leaders & Communities
-          </h2>
-          <p className="text-sm text-[#5A5553]">
-            Supported by JetBrains, Google for Education Community, API Community Pune, OSCode, Swift Developer Group - IIT Jodhpur, and HackerRank Crew | S-Vyasa School of Technology.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {COMMUNITY_INFO.backedBy.map((backer) => (
-            <a
-              key={backer.id}
-              href={backer.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-8 sm:p-10 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-all shadow-sm flex flex-col justify-between space-y-6 group"
-            >
-              <div className="space-y-6">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
-                    {backer.badge}
-                  </span>
-                  <div className="w-8 h-8 rounded-full border border-black/[0.08] flex items-center justify-center text-[#252122] group-hover:bg-[#252122] group-hover:text-white transition-colors shrink-0">
-                    <ArrowUpRight size={14} />
-                  </div>
-                </div>
-
-                <div className="h-16 flex items-center gap-3.5">
-                  <div
-                    className={`flex items-center justify-center ${
-                      backer.id !== 'oscode' && backer.id !== 'hackerrank-svyasa'
-                        ? 'backer-logo-light-pill'
-                        : ''
-                    }`}
-                  >
-                    <img
-                      src={backer.logo}
-                      alt={backer.name}
-                      className={`w-auto object-contain ${
-                        backer.id === 'oscode' || backer.id === 'hackerrank-svyasa'
-                          ? 'h-14 w-14 rounded-2xl object-cover shadow-sm bg-[#121216]'
-                          : backer.id === 'swift-iitj'
-                          ? 'h-10 w-10 object-contain'
-                          : backer.id === 'api-community-pune'
-                          ? 'max-h-12'
-                          : backer.id === 'google-for-education'
-                          ? 'max-h-8 sm:max-h-9'
-                          : 'max-h-9 sm:max-h-10'
-                      }`}
-                    />
-                  </div>
-                  {backer.id === 'oscode' && (
-                    <span className="text-2xl font-bold tracking-tight text-[#252122]">
-                      OSCode
-                    </span>
-                  )}
-                  {backer.id === 'swift-iitj' && (
-                    <div className="leading-tight">
-                      <div className="text-lg font-bold tracking-tight text-[#252122]">
-                        Swift Developer Group
-                      </div>
-                      <div className="text-xs font-mono text-[#5A5553]">
-                        IIT Jodhpur
-                      </div>
-                    </div>
-                  )}
-                  {backer.id === 'hackerrank-svyasa' && (
-                    <div className="leading-tight">
-                      <div className="text-lg font-bold tracking-tight text-[#252122]">
-                        HackerRank Crew
-                      </div>
-                      <div className="text-xs font-mono text-[#5A5553]">
-                        S-Vyasa School of Technology
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <p className="text-sm text-[#5A5553] leading-relaxed">
-                  {backer.description}
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION: WHAT WE DO (JAMIE WINDELL CASE-STUDY CARDS) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <Badge variant="neutral">TRACKS & DISCIPLINES</Badge>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-              What Happens in KUG Pune
-            </h2>
-            <p className="text-sm text-[#5A5553] max-w-xl">
-              From low-level compiler internals to production Android applications, our community organizes structured tracks.
-            </p>
-          </div>
-          <Link
-            to="/about"
-            className="text-xs sm:text-sm font-semibold text-[#252122] hover:text-[#7F52FF] flex items-center gap-1.5"
-          >
-            <span>Read full community philosophy</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {COMMUNITY_INFO.focusAreas.map((area) => (
-            <div
-              key={area.id}
-              className="p-8 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-all flex flex-col justify-between space-y-6 shadow-sm group hover:-translate-y-1"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
-                    {area.badge}
-                  </span>
-                  <div className="w-8 h-8 rounded-full border border-black/[0.08] flex items-center justify-center text-[#252122] group-hover:bg-[#252122] group-hover:text-white transition-colors">
-                    <ArrowUpRight size={14} />
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold text-[#252122] leading-snug">{area.title}</h3>
-                <p className="text-sm text-[#5A5553] leading-relaxed">
-                  {area.description}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-black/[0.06] text-xs font-mono text-[#76716E]">
-                Open for community contributions
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION: COMMUNITY PARTNERSHIPS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <Badge variant="neutral">ECOSYSTEM COLLABORATIONS</Badge>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-              Community Partnerships
-            </h2>
-            <p className="text-sm text-[#5A5553] max-w-xl">
-              Initiatives and developer conferences where Kotlin User Group Pune collaborates as an official community partner.
-            </p>
-          </div>
-          <Button to="/events" variant="secondary" size="sm">
-            <span>View Events & Partnerships</span>
-            <ArrowRight size={14} />
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {COMMUNITY_INFO.partnerships.map((partner) => (
-            <div
-              key={partner.id}
-              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-5 flex flex-col justify-between hover:border-black/[0.16] transition-all"
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#ECE7E1] text-[#252122]">
-                    {partner.role}
-                  </span>
-                  <span
-                    className={`text-[11px] font-mono px-3 py-1 rounded-full ${
-                      partner.status === 'active'
-                        ? 'bg-[#10B981]/10 text-[#047857] font-semibold'
-                        : 'bg-black/[0.05] text-[#5A5553]'
-                    }`}
-                  >
-                    {partner.status === 'active' ? 'Active Partner' : 'Concluded'}
-                  </span>
-                </div>
-                <div className="flex items-center gap-4">
-                  {partner.logo && (
-                    <img
-                      src={partner.logo}
-                      alt={partner.title}
-                      className="w-14 h-14 rounded-2xl object-cover border border-black/[0.08] shadow-sm shrink-0 bg-[#18181B]"
-                    />
-                  )}
-                  <div className="space-y-1">
-                    <h3 className="text-xl font-semibold text-[#252122] leading-snug">{partner.title}</h3>
-                    <div className="text-xs font-mono text-[#7F52FF] font-semibold">
-                      by {partner.organizer}
-                    </div>
-                  </div>
-                </div>
-                <p className="text-sm text-[#5A5553] leading-relaxed">
-                  {partner.description}
-                </p>
-              </div>
-
-              {(partner.registerUrl || partner.url) && (
-                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-3">
-                  {partner.registerUrl && (
-                    <a
-                      href={partner.registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#252122] text-[#F4F0EC] hover:bg-black transition-colors"
-                    >
-                      <span>Register via KUG Pune</span>
-                      <ArrowUpRight size={13} />
-                    </a>
-                  )}
-                  {partner.url && (
-                    <a
-                      href={partner.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#7F52FF] hover:underline"
-                    >
-                      <span>Visit Website</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION: COMMUNITY ORGANIZERS & LEADS (JAMIE WINDELL EDITORIAL SHOWCASE) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <Badge variant="accent">LEADERSHIP</Badge>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-              Community Organizers & Department Leads
-            </h2>
-            <p className="text-sm text-[#5A5553] max-w-xl">
-              Meet the community leaders driving Pune's Kotlin developer ecosystem.
-            </p>
-          </div>
-          <Button to="/team" variant="secondary" size="sm">
-            <span>Meet the Core Team</span>
-            <ArrowRight size={14} />
-          </Button>
-        </div>
-
-        {/* Top 3 Organizers Highlight */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {organizers.map((organizer) => (
-            <div
-              key={organizer.id}
-              className="group rounded-[28px] border border-black/[0.09] bg-white shadow-sm overflow-hidden flex flex-col justify-between hover:border-black/[0.18] transition-all"
-            >
-              <div>
-                {organizer.photo && (
-                  <div className="p-3 pb-0">
-                    <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-[#ECE7E1]">
-                      <img
-                        src={organizer.photo}
-                        alt={`${organizer.name} — ${organizer.role}`}
-                        loading="lazy"
-                        className={`w-full h-full object-cover ${
-                          organizer.photoPosition || 'object-top'
-                        } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-                      />
-                    </div>
-                  </div>
-                )}
-                <div className="p-8 space-y-3">
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xl font-bold text-[#252122]">{organizer.name}</h3>
-                      <span className="text-[10px] font-semibold uppercase text-[#7F52FF] bg-[#7F52FF]/10 px-2.5 py-0.5 rounded-full">
-                        Organizer
-                      </span>
-                    </div>
-                    <div className="text-xs font-semibold text-[#7F52FF]">{organizer.role}</div>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#5A5553] leading-relaxed pt-1">
-                    {organizer.bio}
-                  </p>
-                </div>
-              </div>
-
-              {organizer.interests && organizer.interests.length > 0 && (
-                <div className="px-8 pb-7 pt-4 border-t border-black/[0.06] flex flex-wrap gap-1.5">
-                  {organizer.interests.map((tag) => (
-                    <span key={tag} className="text-[11px] font-mono text-[#5A5553] bg-[#ECE7E1] px-2.5 py-0.5 rounded-full">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Department Leads Sub-Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
-          {departmentLeads.map((lead) => (
-            <div
-              key={lead.id}
-              className="group rounded-[24px] border border-black/[0.07] bg-white shadow-sm overflow-hidden flex flex-col justify-between"
-            >
-              {lead.photo && (
-                <div className="p-2.5 pb-0">
-                  <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#ECE7E1]">
-                    <img
-                      src={lead.photo}
-                      alt={`${lead.name} — ${lead.role}`}
-                      loading="lazy"
-                      className={`w-full h-full object-cover ${
-                        lead.photoPosition || 'object-top'
-                      } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-                    />
-                  </div>
-                </div>
-              )}
-              <div className="p-6 space-y-2.5">
-                <div className="space-y-0.5">
-                  <h4 className="text-base font-bold text-[#252122]">{lead.name}</h4>
-                  <div className="text-xs font-semibold text-[#7F52FF]">{lead.role}</div>
-                </div>
-                <p className="text-xs text-[#5A5553] leading-relaxed line-clamp-2">
-                  {lead.bio}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION: LEARNING HUB PREVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <Badge variant="neutral">STRUCTURED CURRICULUM</Badge>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#252122] tracking-tight">
-              Curated Learning Pathways
-            </h2>
-            <p className="text-sm text-[#5A5553] max-w-xl">
-              13 structured topics from syntax fundamentals to modern Android and KMP architecture.
-            </p>
-          </div>
-          <Button to="/learn" variant="secondary" size="sm">
-            <span>Explore All Topics</span>
-            <ArrowRight size={14} />
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {LEARNING_PATHS.slice(0, 3).map((path) => (
-            <div
-              key={path.id}
-              className="p-8 rounded-[28px] border border-black/[0.08] bg-white shadow-sm space-y-4 flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-[#76716E]">{path.duration}</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#10B981]/10 text-[#047857]">
-                    {path.difficulty}
-                  </span>
-                </div>
-                <h3 className="text-xl font-semibold text-[#252122]">{path.title}</h3>
-                <p className="text-sm text-[#5A5553] leading-relaxed">
-                  {path.description}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-black/[0.06]">
-                <Link
-                  to="/learn"
-                  className="text-xs font-semibold text-[#7F52FF] hover:underline flex items-center gap-1"
-                >
-                  <span>View Syllabus ({path.topicIds.length} modules)</span>
-                  <ArrowRight size={12} />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
+        <div className="caption">{name}<small>{tag}</small></div>
+      </Link>)}
     </div>
-  );
-};
+  </section>;
+}
+
+const paths = [
+  ['First steps','Kotlin basics','Functions','Null safety','Collections'],
+  ['Android','Compose','State & UI','Coroutines','Flow'],
+];
+const destinations = [['fundamentals','functions','null-safety','collections'],['android-development','android-development','coroutines','concurrency-flow']];
+
+function Roadmap(){
+  const [choice,select] = useState(0);
+  return <section className="roadmap">
+    <h2>Choose a Kotlin learning path</h2>
+    <div className="nav-switch">{paths.map(([name],i)=>
+      <button key={name} aria-pressed={choice===i} className={choice===i?'active':''} onClick={()=>select(i)}>{name}</button>
+    )}</div>
+    <div className="pipeline" key={choice}>
+      {paths[choice].slice(1).map((label,i)=>
+        <Link key={label} style={{animationDelay:i*.35+'s'}} to={'/learn?topic='+destinations[choice][i]}>
+          <small>0{i+1}</small>{label}
+        </Link>)}
+    </div>
+  </section>;
+}
+
+const questions = [
+  ['Who can join KUG Pune?', 'Students, professional developers and anyone curious about Kotlin can join. You can start without prior Kotlin experience.'],
+  ['Does it cost anything to join?', 'Community membership is free. Partner conferences may sell tickets separately.'],
+  ['Where should I start learning Kotlin?', 'Open Learn and choose Kotlin Fundamentals. Each lesson includes sample code and an exercise.'],
+  ['Is Kotlin only for Android?', 'You can also build server applications, share code with iOS, or write desktop and web apps with Kotlin.'],
+  ['How do I find the next meetup?', 'Check Events for upcoming collaborations and join our WhatsApp group for local announcements.'],
+  ['Can I give a talk or run a workshop?', 'Yes. Share a topic and a short outline with the organizers through the Join page.'],
+];
+
+export function HomePage(){
+  return <div className="landing">
+    <PuneHero/>
+    <Walkthrough/>
+    <div className="home-sections">
+      <section>
+        <h2>Community spotlight</h2>
+        <p className="subline">Meet Pune’s cloud native community at our partner conference.</p>
+        <Conference/>
+        <Link className="more" to="/events">All events and collaborations ↗</Link>
+      </section>
+      <Gallery/>
+      <Roadmap/>
+      <section className="network">
+        <h2>Our community</h2>
+        <Link to="/team" className="team-link">
+          {CORE_TEAM.filter(person=>person.isOrganizer && person.photo).map(person=>
+            <img key={person.id} src={person.photo} alt={person.name} loading="lazy"/>)}
+          Meet the team ↗
+        </Link>
+        <div className="supporters">{COMMUNITY_INFO.backedBy.map(b=>
+          <a href={b.url} key={b.id} title={b.name}><img loading="lazy" src={b.logo} alt={b.name}/></a>)}</div>
+      </section>
+      <section className="questions">
+        <h2>FAQs</h2>
+        {questions.map(([title,body])=><details key={title}><summary>{title}<Plus size={19}/></summary><p>{body}</p></details>)}
+      </section>
+    </div>
+  </div>;
+}

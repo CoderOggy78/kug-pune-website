@@ -16,11 +16,11 @@ export const Badge: React.FC<BadgeProps> = ({
   withDot = false,
 }) => {
   const variantStyles = {
-    neutral: 'bg-[#ECE7E1] text-[#252122] border border-black/[0.08]',
-    accent: 'bg-[#7F52FF]/10 text-[#7F52FF] border border-[#7F52FF]/20',
+    neutral: 'bg-[#ecebe5] text-[#222324] border border-black/[0.08]',
+    accent: 'bg-[#4f5d90]/10 text-[#4f5d90] border border-[#4f5d90]/20',
     success: 'bg-[#10B981]/10 text-[#047857] border border-[#10B981]/20',
     warning: 'bg-[#FF6E00]/10 text-[#C2410C] border border-[#FF6E00]/20',
-    dark: 'bg-[#252122] text-[#F4F0EC] border border-black',
+    dark: 'bg-[#222324] text-[#f9f9f5] border border-black',
   };
 
   const sizeStyles = {
