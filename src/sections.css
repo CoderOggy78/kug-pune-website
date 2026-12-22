@@ -320,6 +320,7 @@
 a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible {outline:2px solid #6376bf;outline-offset:3px}
 .dark :focus-visible {outline-color:#b6c6ff}
 .finder input::placeholder {color:var(--muted)}
+.suggestions [aria-selected="true"] {background:var(--tile);outline:2px solid #6376bf;outline-offset:-2px}
 .page-intro p,.intro-copy p {text-wrap:pretty}
 .interior .page-intro {margin-bottom:96px}
 .interior .page-intro h1,.intro-copy h1 {text-wrap:balance}

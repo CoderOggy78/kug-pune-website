@@ -41,6 +41,7 @@ export function Tile({ kind, seed }: {kind: string, seed: number}) {
 function TopicFinder() {
   const [query,setQuery] = useState('');
   const [open,setOpen] = useState(false);
+  const [active,setActive] = useState(-1);
   const navigate = useNavigate();
   const term = query.trim().toLowerCase();
   const matches = LEARN_TOPICS.filter(topic =>
@@ -49,17 +50,40 @@ function TopicFinder() {
     Number(b.title.toLowerCase().includes(term)) - Number(a.title.toLowerCase().includes(term))
   );
   const first = matches[0];
+  const results = matches.slice(0,5);
+  function visit(id: string) {
+    setOpen(false);
+    setActive(-1);
+    navigate('/learn?topic='+encodeURIComponent(id));
+  }
   return <form className="finder" role="search" onSubmit={e=>{
     e.preventDefault();
-    if (first) navigate('/learn?topic='+first.id);
+    const selected = results[active] || first;
+    if (selected) visit(selected.id);
     else setOpen(true);
   }} onBlur={e=>{if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)}}
-    onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
-    <input aria-label="Search Kotlin lessons" placeholder="Search Kotlin lessons" value={query}
-      onFocus={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setOpen(true)}}/>
-    <button aria-label="Open first matching lesson"><ArrowRight size={17}/></button>
-    {open && <div className="suggestions">
-      {matches.slice(0,5).map(t=><Link key={t.id} to={'/learn?topic='+t.id}>{t.title}<ArrowRight size={14}/></Link>)}
+    onKeyDown={e=>{
+      if(e.key==='Escape'){setOpen(false);setActive(-1)}
+    }}>
+    <input role="combobox" aria-expanded={open} aria-controls="lesson-results"
+      aria-autocomplete="list" aria-activedescendant={open && active>=0 ? 'result-'+results[active]?.id : undefined}
+      aria-label="Search Kotlin lessons" placeholder="Search Kotlin lessons" value={query}
+      onFocus={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setOpen(true);setActive(-1)}}
+      onKeyDown={e=>{
+        if ((e.key==='ArrowDown' || e.key==='ArrowUp') && results.length) {
+          e.preventDefault();
+          setOpen(true);
+          setActive(i=>e.key==='ArrowDown' ? (i+1)%results.length : (i<=0 ? results.length-1 : i-1));
+        }
+        if(e.key==='Enter' && open && active>=0 && results[active]) {
+          e.preventDefault();
+          visit(results[active].id);
+        }
+      }}/>
+    <button type="submit" aria-label="Open matching lesson"><ArrowRight size={17}/></button>
+    {open && <div className="suggestions" id="lesson-results" role="listbox">
+      {results.map((t,i)=><Link key={t.id} id={'result-'+t.id} role="option" aria-selected={active===i}
+        onClick={e=>{e.preventDefault();visit(t.id)}} to={'/learn?topic='+t.id}>{t.title}<ArrowRight size={14}/></Link>)}
       {!first && <Link to="/learn">No matches. Browse all Kotlin lessons →</Link>}
     </div>}
   </form>;
