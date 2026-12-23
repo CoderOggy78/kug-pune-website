@@ -1,16 +1,16 @@
 import { PageIntro } from '../components/PageIntro';
 import React, { useState } from 'react';
 import { CORE_TEAM, TeamMember } from '../data/team';
-import { Search, Star, Linkedin } from 'lucide-react';
+import { Search, Linkedin } from 'lucide-react';
 
-const MemberCard: React.FC<{ member: TeamMember; featured?: boolean }> = ({ member, featured = false }) => {
+const MemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
   const profile = member.linkedin || member.socials?.linkedin ||
     member.socialLinks?.find(link => link.url.includes('linkedin.com'))?.url;
   const searchUrl = 'https://www.linkedin.com/search/results/people/?keywords=' +
     encodeURIComponent(member.name + ' Kotlin Pune');
 
   return (
-    <article className={`person overflow-hidden rounded-2xl border bg-white shadow-sm ${featured ? 'border-[#4f5d90]/25' : 'border-black/[0.08]'}`}>
+    <article className="person overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-sm">
       <div className="team-photo">
         {member.photo ? (
           <img src={member.photo} alt={member.name} loading="lazy"
@@ -61,25 +61,10 @@ export const TeamPage: React.FC = () => {
     return matchesDept && matchesSearch;
   });
 
-  const organizers = CORE_TEAM.filter((m) => m.isOrganizer);
-
   return (
     <div className="view-team max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16 text-left">
 
       <PageIntro page="team" title="The people behind KUG Pune">Meet the volunteers who organize events, teach Kotlin and keep our community connected.</PageIntro>
-
-      {/* Leadership & Organizers Spotlight */}
-      <section className="space-y-6" aria-labelledby="organizers-heading">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#76716E]">
-          <Star size={14} className="text-[#4f5d90]" />
-          <h2 id="organizers-heading">Community organizers</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {organizers.map((org) => (
-            <MemberCard key={org.id} member={org} featured />
-          ))}
-        </div>
-      </section>
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center border-b border-black/[0.08] pb-6">

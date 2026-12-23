@@ -40,10 +40,9 @@ Whether you are mastering modern Android with Jetpack Compose, architecting cros
 | **Co-Organizer** | **Sahil Jadhav** | Community Operations & Programs |
 | **Co-Organizer** | **Shravan Shidruk** | Community Growth & Partnerships |
 | **Community Management Lead** | **Prajwal Tupe** | Operations, Member Experience & Meetups |
-| **Technical Team Lead** | **Viraj Jamdhade** | Tech Curriculum, Workshops & Code Drills |
 | **Social Media Head** | **Anubhav Anand** | Brand Voice, Social Campaigns & Creative |
 
-The organizing body is supported by a dedicated team of 19 selected core team members across **Technical**, **Community Management**, and **Social Media & Outreach** departments.
+The organizing body is supported by core team members across **Technical**, **Community Management**, **Social Media & Outreach**, and the **Assistive Core Team**.
 
 ---
 
