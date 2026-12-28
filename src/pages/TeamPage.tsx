@@ -40,7 +40,6 @@ export const TeamPage: React.FC = () => {
 
   const departments = [
     'All',
-    'Organizers',
     'Leadership',
     'Technical Team',
     'Community Management',
@@ -49,7 +48,8 @@ export const TeamPage: React.FC = () => {
   ];
 
   const filteredMembers = CORE_TEAM.filter((member) => {
-    const matchesDept = activeDept === 'All' || member.department === activeDept;
+    const matchesDept = activeDept === 'All' ||
+      member.department === activeDept;
     const query = searchQuery.toLowerCase();
     const matchesSearch =
       member.name.toLowerCase().includes(query) ||

@@ -40,9 +40,10 @@ Whether you are mastering modern Android with Jetpack Compose, architecting cros
 | **Co-Organizer** | **Sahil Jadhav** | Community Operations & Programs |
 | **Co-Organizer** | **Shravan Shidruk** | Community Growth & Partnerships |
 | **Community Management Lead** | **Prajwal Tupe** | Operations, Member Experience & Meetups |
+| **Technical Team Lead** | **Akshay Jadhav** | Technical Team |
 | **Social Media Head** | **Anubhav Anand** | Brand Voice, Social Campaigns & Creative |
 
-The organizing body is supported by core team members across **Technical**, **Community Management**, **Social Media & Outreach**, and the **Assistive Core Team**.
+The organizing body is supported by the **Technical Team**, **Social Media & Outreach**, and the **Assistive Core Team**.
 
 ---
 
@@ -94,7 +95,7 @@ The platform is designed with utmost visual restraint and editorial elegance, ad
    - Schedule, format, challenge tracks (AI Vibe Coding & Android/Kotlin Rapid Prototyping), and direct registration link.
 
 6. **Core Team Directory (`/team`)**:
-   - Minimalist, text-driven cards organized by department (Leadership, Technical, Community Management, Social Media).
+   - Team cards can be filtered by Organizers, Leadership, Technical Team, Social Media, or Assistive Core Team.
    - Focused purely on member name, official designation, and expertise tags.
 
 7. **Join Community (`/join`)**:

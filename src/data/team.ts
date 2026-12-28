@@ -7,7 +7,7 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
-  department: 'Organizers' | 'Leadership' | 'Technical Team' | 'Community Management' | 'Social Media' | 'Assistive Core Team';
+  department: 'Leadership' | 'Technical Team' | 'Community Management' | 'Social Media' | 'Assistive Core Team';
   photo?: string;
   photoPosition?: string;
   bio: string;
@@ -27,13 +27,13 @@ export interface TeamMember {
 }
 
 export const CORE_TEAM: TeamMember[] = [
-  // 1. Community Organizers & Top Leadership
+  // 1. Community Organizers and Leadership
   {
     id: 'vishwanath-barve',
     linkedin: 'https://www.linkedin.com/in/vishwanath-barve-151146323/',
     name: 'Vishwanath Barve',
     role: 'Community Organizer and Lead',
-    department: 'Organizers',
+    department: 'Leadership',
     photo: '/assets/team/vishwanath-barve.jpg',
     photoPosition: 'object-center',
     bio: 'Community Organizer and Lead at Kotlin User Group Pune, serving as Program Manager at OSCode and Research Intern at IIT Gandhinagar. Dedicated to building strong technical communities and competitive programming culture.',
@@ -53,7 +53,7 @@ export const CORE_TEAM: TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/sahil-jadhav-56114738a/',
     name: 'Sahil Jadhav',
     role: 'Co-Organizer',
-    department: 'Organizers',
+    department: 'Leadership',
     photo: '/assets/team/sahil-jadhav.jpg',
     photoPosition: 'object-center',
     bio: 'Co-Organizer at Kotlin User Group Pune, Co-Head of Operations at Google ELP Pune, and Campus Lead for Google ELP Groups. Serves as Technical Lead for AWS SBG and PR Team Member at Trinity Academy of Engineering.',
@@ -71,7 +71,7 @@ export const CORE_TEAM: TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/shravanshidruk/',
     name: 'Shravan Shidruk',
     role: 'Co-Organizer',
-    department: 'Organizers',
+    department: 'Leadership',
     photo: '/assets/team/shravan-shidruk.jpg',
     photoPosition: 'object-center',
     bio: 'Co-Organizer at Kotlin User Group Pune and Junior AI Engineer at Vista Ventures. Also serves as Co-Lead of Python Developer Group Satara and Technical Head of AWS Student Builder Group at GSMCOE, Pune.',
@@ -86,39 +86,6 @@ export const CORE_TEAM: TeamMember[] = [
   },
 
   // 2. Department Leads
-  {
-    id: 'prajwal-tupe',
-    linkedin: 'https://www.linkedin.com/in/prajwal-tupe-8545a5311/',
-    name: 'Prajwal Tupe',
-    role: 'Community Management Lead',
-    department: 'Leadership',
-    photo: '/assets/team/prajwal-tupe.jpg',
-    photoPosition: 'object-[50%_25%]',
-    bio: 'Community Management Lead at KUG Pune and AWS SBG Lead at Zeal College of Engineering and Research, Pune. Coordinates community operations, campus developer programs, and technical events.',
-    achievements: [
-      'Organized SIH 2025 Internals at ZCOER',
-      'AWS SBG Lead at Zeal College of Engineering and Research, Pune',
-    ],
-    interests: ['Community Operations', 'Event Leadership', 'AWS & Cloud'],
-    isLead: true,
-  },
-  {
-    id: 'anubhav-anand',
-    linkedin: 'https://www.linkedin.com/in/anubhav-anand-a72870350/',
-    name: 'Anubhav Anand',
-    role: 'Social Media Team Lead',
-    department: 'Leadership',
-    photo: '/assets/team/anubhav-anand.jpg',
-    photoPosition: 'object-center',
-    bio: 'Social Media Team Lead at KUG Pune, driving content planning, event promotions, and digital community engagement. Also serves as Content & Marketing Lead at Concordia (DYPIU) and Campus Ambassador for E-Cell, IIT Bombay.',
-    achievements: [
-      'GirlScript Summer of Code 2026 Contributor (AI/Agents Track)',
-      'Male Social Media Head — Google for Education Leadership Program (20+ colleges)',
-      'Scaled Concordia (DYPIU) reach from ~2K to 15K views & led a 15-member team',
-    ],
-    interests: ['Social Strategy', 'Content & Marketing', 'Campus Outreach'],
-    isLead: true,
-  },
   {
     id: 'madhura-katre',
     linkedin: 'https://www.linkedin.com/in/madhura-katre-2164a037b/',
@@ -136,24 +103,70 @@ export const CORE_TEAM: TeamMember[] = [
     interests: ['AI & Data Science', 'Generative & Agentic AI', 'PyTorch & LangChain'],
     isLead: true,
   },
-
-  // 3. Technical Team Members
   {
     id: 'akshay-jadhav',
     linkedin: 'https://www.linkedin.com/in/akshay-jadhav-9121471b9/',
     name: 'Akshay Jadhav',
-    role: 'Technical Team Member',
-    department: 'Technical Team',
+    role: 'Technical Team Lead',
+    department: 'Leadership',
     photo: '/assets/team/akshay-jadhav.jpg',
     photoPosition: 'object-center',
-    bio: 'Technical Team Member at Kotlin User Group Pune and Core Member at Google ELP Pune. Competitive programmer, Open Source Mentor, and NASA AWG Contributor.',
+    bio: 'Technical Team Lead at Kotlin User Group Pune and Core Member at Google ELP Pune. Competitive programmer, Open Source Mentor, and NASA AWG Contributor.',
     achievements: [
       'ICPC Honorable Mention & 2x ICPC Competitor',
       'Core Member @ Google ELP Pune',
       'Open Source Mentor & NASA AWG Contributor',
     ],
     interests: ['Competitive Programming', 'Open Source', 'Kotlin & Systems'],
+    isLead: true,
   },
+  {
+    id: 'prajwal-tupe',
+    linkedin: 'https://www.linkedin.com/in/prajwal-tupe-8545a5311/',
+    name: 'Prajwal Tupe',
+    role: 'Community Management Lead',
+    department: 'Leadership',
+    photo: '/assets/team/prajwal-tupe.jpg',
+    photoPosition: 'object-[50%_25%]',
+    bio: 'Community Management Lead at KUG Pune and AWS SBG Lead at Zeal College of Engineering and Research, Pune. Coordinates community operations, campus developer programs, and technical events.',
+    achievements: [
+      'Organized SIH 2025 Internals at ZCOER',
+      'AWS SBG Lead at Zeal College of Engineering and Research, Pune',
+    ],
+    interests: ['Community Operations', 'Event Leadership', 'AWS & Cloud'],
+    isLead: true,
+  },
+
+  {
+    id: 'anubhav-anand',
+    linkedin: 'https://www.linkedin.com/in/anubhav-anand-a72870350/',
+    name: 'Anubhav Anand',
+    role: 'Social Media Team Lead',
+    department: 'Leadership',
+    photo: '/assets/team/anubhav-anand.jpg',
+    photoPosition: 'object-center',
+    bio: 'Social Media Team Lead at KUG Pune, driving content planning, event promotions, and digital community engagement. Also serves as Content & Marketing Lead at Concordia (DYPIU) and Campus Ambassador for E-Cell, IIT Bombay.',
+    achievements: [
+      'GirlScript Summer of Code 2026 Contributor (AI/Agents Track)',
+      'Male Social Media Head — Google for Education Leadership Program (20+ colleges)',
+      'Scaled Concordia (DYPIU) reach from ~2K to 15K views & led a 15-member team',
+    ],
+    interests: ['Social Strategy', 'Content & Marketing', 'Campus Outreach'],
+    isLead: true,
+  },
+
+  {
+    id: 'kavya-patel',
+    name: 'Kavya Patel',
+    role: 'Assistive Core Team Lead',
+    department: 'Leadership',
+    photo: '/assets/team/kavya-patel.jpg',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/kavya-patel-a92610423/',
+    bio: 'Assistive Core Team Lead at Kotlin User Group Pune.',
+    isLead: true,
+  },
+  // 3. Technical Team
   {
     id: 'mohit-fegade',
     linkedin: 'https://www.linkedin.com/in/mohitfegade777/',
@@ -203,16 +216,15 @@ export const CORE_TEAM: TeamMember[] = [
     interests: ['Machine Learning', 'PyTorch & Python', 'Research'],
   },
 
-  // 4. Community Management Team Members
   {
     id: 'parth-mane',
     linkedin: 'https://www.linkedin.com/in/parth-mane-b28287367/',
     name: 'Parth Mane',
-    role: 'Community Management Member',
-    department: 'Community Management',
+    role: 'Technical Team Member',
+    department: 'Technical Team',
     photo: '/assets/team/parth-mane.jpg',
     photoPosition: 'object-center',
-    bio: 'Community Management Member at Kotlin User Group Pune and Backend AI Engineer Intern at FlyRank AI. B.Tech student at DYPIU Akurdi focused on backend systems, AI/LLM workflows, DSA, and competitive programming.',
+    bio: 'Technical Team Member at Kotlin User Group Pune and Backend AI Engineer Intern at FlyRank AI. B.Tech student at DYPIU Akurdi focused on backend systems, AI/LLM workflows, DSA, and competitive programming.',
     achievements: [
       'Backend AI Engineer Intern at FlyRank AI',
       'Contributor & Ambassador at GirlScript Summer of Code (GSSoC ’26)',
@@ -224,11 +236,11 @@ export const CORE_TEAM: TeamMember[] = [
     id: 'rohit-suryawanshi',
     linkedin: 'https://www.linkedin.com/in/rohit-suryawanshi-17333b38a/',
     name: 'Rohit Suryawanshi',
-    role: 'Community Management Member',
-    department: 'Community Management',
+    role: 'Technical Team Member',
+    department: 'Technical Team',
     photo: '/assets/team/rohit-suryawanshi.jpg',
     photoPosition: 'object-[50%_20%]',
-    bio: 'Community Management Member at Kotlin User Group Pune and AI & ML student at NGI. Previously interned at FlyRank AI and served as Google ELP Campus Lead at NGI.',
+    bio: 'Technical Team Member at Kotlin User Group Pune and AI & ML student at NGI. Previously interned at FlyRank AI and served as Google ELP Campus Lead at NGI.',
     achievements: [
       'Intern at FlyRank AI',
       'Google ELP Campus Lead — NGI (Google ELP Pune Circle)',
@@ -240,11 +252,11 @@ export const CORE_TEAM: TeamMember[] = [
     id: 'bishal-saha',
     linkedin: 'https://www.linkedin.com/in/bishal-saha-iitj/',
     name: 'Bishal Saha',
-    role: 'Community Management Member',
-    department: 'Community Management',
+    role: 'Technical Team Member',
+    department: 'Technical Team',
     photo: '/assets/team/bishal-saha.jpg',
     photoPosition: 'object-[50%_12%]',
-    bio: 'Community Management Member at Kotlin User Group Pune, Tech Lead at AWS SBG IIT Jodhpur, and AI/ML Lead at MLSA PCU. Active competitive programmer, Open Source Mentor, and Project Admin for NSoC’26 and GSSoC’26.',
+    bio: 'Technical Team Member at Kotlin User Group Pune, Tech Lead at AWS SBG IIT Jodhpur, and AI/ML Lead at MLSA PCU. Active competitive programmer, Open Source Mentor, and Project Admin for NSoC’26 and GSSoC’26.',
     achievements: [
       'ICPC RSU 2026 Rank Holder',
       'Tech Lead @ AWS SBG IIT Jodhpur • AI/ML Lead @ MLSA PCU',
@@ -256,11 +268,11 @@ export const CORE_TEAM: TeamMember[] = [
     id: 'krishna-jadhav',
     linkedin: 'https://www.linkedin.com/in/krishnajadhav29/',
     name: 'Krishna Jadhav',
-    role: 'Community Management Member',
-    department: 'Community Management',
+    role: 'Technical Team Member',
+    department: 'Technical Team',
     photo: '/assets/team/krishna-jadhav.jpg',
     photoPosition: 'object-top',
-    bio: 'Community Management Member at Kotlin User Group Pune and CSE sophomore at Pimpri Chinchwad University. Cybersecurity practitioner focused on red-teaming and ethical hacking, Google Student Ambassador, and open-source builder.',
+    bio: 'Technical Team Member at Kotlin User Group Pune and CSE sophomore at Pimpri Chinchwad University. Cybersecurity practitioner focused on red-teaming and ethical hacking, Google Student Ambassador, and open-source builder.',
     achievements: [
       '4th @ ICPC RSU 2026 (ICPC RSU 2026 Rank Holder)',
       'Cybersecurity Practitioner (Red-Teaming & Ethical Hacking) • NASA AWG Volunteer',
@@ -272,11 +284,11 @@ export const CORE_TEAM: TeamMember[] = [
     id: 'rehan-shaikh',
     linkedin: 'https://www.linkedin.com/in/rehanshaikh2702/',
     name: 'Rehan Shaikh',
-    role: 'Community Management Member',
-    department: 'Community Management',
+    role: 'Technical Team Member',
+    department: 'Technical Team',
     photo: '/assets/team/rehan-shaikh.jpg',
     photoPosition: 'object-center',
-    bio: 'Community Management Member at Kotlin User Group Pune, Co-Founder & CEO at Axior Labs, and President of Atom Robotics Club. Computer Engineering student at Vishwakarma University (VU’28) focused on Agentic AI, Cloud, IoT, and Open Source.',
+    bio: 'Technical Team Member at Kotlin User Group Pune, Co-Founder & CEO at Axior Labs, and President of Atom Robotics Club. Computer Engineering student at Vishwakarma University (VU’28) focused on Agentic AI, Cloud, IoT, and Open Source.',
     achievements: [
       'Co-Founder & CEO at Axior Labs • President @ Atom Robotics Club',
       'Open Source Mentor at Social Summer of Code (SSoC ’26)',
@@ -285,7 +297,7 @@ export const CORE_TEAM: TeamMember[] = [
     interests: ['Agentic AI', 'Cloud & IoT', 'Open Source'],
   },
 
-  // 5. Social Media & Outreach Team Members
+  // 4. Social Media & Outreach Team Members
   {
     id: 'aditi-gore',
     linkedin: 'https://www.linkedin.com/in/aditi-gore-b8a0a5364/',
@@ -345,7 +357,70 @@ export const CORE_TEAM: TeamMember[] = [
     interests: ['AI/ML Engineering', 'Cloud & AWS', 'Developer Outreach'],
   },
 
-  // 6. Assistive Core Team Members
+  // Community Management
+  {
+    id: 'kartik-yadav',
+    name: 'Kartik Yadav',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/kartik-yadav.png',
+    photoPosition: 'object-center',
+    linkedin: 'https://www.linkedin.com/in/kartik-yadav-46524a313/',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'vishvas-dubey',
+    name: 'Vishvas Dubey',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/vishvas-dubey.png',
+    photoPosition: 'object-center',
+    linkedin: 'https://www.linkedin.com/in/vishvas-dubey',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'soham-asodekar',
+    name: 'Soham Asodekar',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/soham-asodekar.jpg',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/soham-asodekar-0a4495381',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'shardul-parihar',
+    name: 'Shardul Parihar',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/shardul-parihar.jpg',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/shardul-parihar/',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'mahesh-rake',
+    name: 'Mahesh Rake',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/mahesh-rake.jpg',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/maheshrakte0',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'saad-sadik-shaikh',
+    name: 'Saad Sadik Shaikh',
+    role: 'Community Management Member',
+    department: 'Community Management',
+    photo: '/assets/team/saad-sadik-shaikh.png',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/m-saad-m-sadik-shaikh-4263b0371/',
+    bio: 'Community Management Member at Kotlin User Group Pune.',
+  },
+
+  // 5. Assistive Core Team Members
+
   {
     id: 'manaswi-mahurkar',
     linkedin: 'https://www.linkedin.com/in/manaswi-mahurkar-84b387316/',
