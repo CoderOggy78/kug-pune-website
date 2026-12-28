@@ -18,10 +18,11 @@ const SNIPPETS: CodeSnippet[] = [
     icon: Cpu,
     filename: 'AsyncPipeline.kt',
     tagline: 'Structured concurrency',
-    code: `import kotlinx.coroutines.*
+    code: `// Requires kotlinx-coroutines-core
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-suspend fun streamEvents(): Flow<String> = flow {
+fun streamEvents(): Flow<String> = flow {
     emit("KUG Pune Sprint")
     delay(150)
     emit("PromptWars Hackathon")
@@ -30,10 +31,8 @@ suspend fun streamEvents(): Flow<String> = flow {
 fun main() = runBlocking {
     streamEvents().collect { println("→ $it") }
 }`,
-    output: `[compiler: Kotlin 2.0 active]
-→ KUG Pune Sprint
-→ PromptWars Hackathon
-✓ Executed in 152ms (0 threads blocked)`,
+    output: `→ KUG Pune Sprint
+→ PromptWars Hackathon`,
   },
   {
     id: 'kmp',
@@ -41,19 +40,17 @@ fun main() = runBlocking {
     icon: Layers,
     filename: 'SharedRepository.kt',
     tagline: 'Multiplatform native logic',
-    code: `// Shared across Android, iOS & Desktop
-expect class PlatformEngine {
+    code: `// commonMain/kotlin/SharedRepository.kt
+interface PlatformEngine {
     val platformName: String
 }
 
 class CommunityFeed(private val engine: PlatformEngine) {
     fun renderStatus(): String =
-        "Running on \${engine.platformName} via KMP"
+        "Running on \${engine.platformName}"
 }`,
-    output: `[targets: androidArm64, iosArm64, jvm]
-✓ Generated Native Objective-C Framework
-✓ Generated Android AAR library
-✓ Zero overhead cross-platform bytecode`,
+    output: `Shared Kotlin code
+Implement PlatformEngine in each platform source set.`,
   },
   {
     id: 'compose',
@@ -61,7 +58,16 @@ class CommunityFeed(private val engine: PlatformEngine) {
     icon: Smartphone,
     filename: 'MeetupBanner.kt',
     tagline: 'Declarative Android UI',
-    code: `@Composable
+    code: `// Requires Jetpack Compose Material 3
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun CommunityBadge(name: String, role: String) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
@@ -73,10 +79,8 @@ fun CommunityBadge(name: String, role: String) {
         }
     }
 }`,
-    output: `[Compose Compiler 2.0.0]
-✓ Recomposition optimization enabled
-✓ Stable parameters detected
-✓ Layout bounds: 320x84 dp`,
+    output: `Compose UI component
+Render CommunityBadge inside a Compose screen.`,
   },
   {
     id: 'null-safety',
@@ -91,10 +95,7 @@ fun formatProfile(member: Member?): String {
     val campus = member.college ?: "Independent Developer"
     return "@$handle ($campus)"
 }`,
-    output: `[Kotlin Type System]
-✓ Compile-time null verification passed
-✓ Smart cast promoted: member.college
-✓ Zero runtime NPE liability`,
+    output: `formatProfile(null) → Anonymous Builder`,
   },
 ];
 

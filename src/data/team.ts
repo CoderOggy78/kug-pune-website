@@ -299,6 +299,16 @@ export const CORE_TEAM: TeamMember[] = [
 
   // 4. Social Media & Outreach Team Members
   {
+    id: 'chhatraraj-patil',
+    name: 'Chhatraraj Patil',
+    role: 'Social Media Team Member',
+    department: 'Social Media',
+    photo: '/assets/team/chhatraraj-patil.png',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/chhatraraj-patil',
+    bio: 'Social Media Team Member at Kotlin User Group Pune.',
+  },
+  {
     id: 'anubhav-anand',
     linkedin: 'https://www.linkedin.com/in/anubhav-anand-a72870350/',
     name: 'Anubhav Anand',
@@ -420,6 +430,26 @@ export const CORE_TEAM: TeamMember[] = [
   },
 
   // 5. Assistive Core Team Members
+  {
+    id: 'prashant-bhambare',
+    name: 'Prashant Bhambare',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    photo: '/assets/team/prashant-bhambare.png',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/prashant-bhambare-180360387/',
+    bio: 'Assistive Core Team Member at Kotlin User Group Pune.',
+  },
+  {
+    id: 'rahul-kumar',
+    name: 'Rahul Kumar',
+    role: 'Assistive Core Team Member',
+    department: 'Assistive Core Team',
+    photo: '/assets/team/rahul-kumar.jpg',
+    photoPosition: 'object-top',
+    linkedin: 'https://www.linkedin.com/in/rahul-kumar-214468268/',
+    bio: 'Assistive Core Team Member at Kotlin User Group Pune.',
+  },
 
   {
     id: 'manaswi-mahurkar',

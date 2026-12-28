@@ -59,16 +59,17 @@ export const LEARN_TOPICS: LearnTopic[] = [
     description: 'Learn the strict distinction between val (immutable reference) and var (mutable), type inference, and primitive representations.',
     keyConcepts: ['val vs var immutability', 'Type inference', 'Number types (Int, Long, Float, Double)', 'Booleans and Characters', 'String templates & raw strings'],
     officialDocUrl: 'https://kotlinlang.org/docs/basic-types.html',
-    sampleCode: `val community = "KUG Pune" // inferred as String, immutable
-var attendeesCount = 120    // mutable counter
-val isRegistrationOpen = true
-
-// Multiline raw string with trimming
-val announcement = """
-    Event: PromptWars
-    Status: \${if (isRegistrationOpen) "Active" else "Closed"}
-    Registered: $attendeesCount
-""".trimIndent()`,
+    sampleCode: `fun main() {
+    val community = "KUG Pune"
+    var attendeesCount = 120
+    val isRegistrationOpen = true
+    val announcement = """
+        Community: $community
+        Status: \${if (isRegistrationOpen) "Active" else "Closed"}
+        Registered: $attendeesCount
+    """.trimIndent()
+    println(announcement)
+}`,
     codeExplanation: 'Kotlin encourages immutability by default using val. String templates evaluate expressions inline with $ or ${expression}.',
     exercise: {
       prompt: 'Declare variables for an event ticket price (Double), member name (String), and isStudent (Boolean), then format a receipt string.',
@@ -92,9 +93,11 @@ val announcement = """
     else -> "Senior system architect"
 }
 
-// Ranges in loops
-for (day in 1..5) {
-    println("Sprint Day $day")
+fun main() {
+    println(describeExperience(2))
+    for (day in 1..5) {
+        println("Sprint Day $day")
+    }
 }`,
     codeExplanation: 'In Kotlin, when and if statements return values directly, eliminating temporary mutable variable reassignments.',
     exercise: {
@@ -127,7 +130,7 @@ fun main() {
     codeExplanation: 'Default arguments eliminate the need for telescoping method overloads common in older JVM languages.',
     exercise: {
       prompt: 'Create a function calculateRegistrationFee with parameters for baseFee, isStudent (default false), and discountCode (default "").',
-      starterSnippet: `fun calculateRegistrationFee(\n    baseFee: Double,\n    isStudent: Boolean = false,\n    discountCode: String = ""\n): Double {\n    // TODO: compute final fee\n}`,
+      starterSnippet: `fun calculateRegistrationFee(\n    baseFee: Double,\n    isStudent: Boolean = false,\n    discountCode: String = ""\n): Double {\n    TODO("Compute final fee")\n}`,
     },
   },
   {
@@ -169,14 +172,14 @@ sealed interface UIState {
     description: 'Distinguish read-only vs mutable collections (List vs MutableList, Map, Set) and leverage idiomatic transformations.',
     keyConcepts: ['Read-only vs Mutable interfaces', 'filter, map, flatMap, reduce, fold', 'groupBy, associateBy, partition', 'Sequences for lazy evaluation', 'Collection builders'],
     officialDocUrl: 'https://kotlinlang.org/docs/collections-overview.html',
-    sampleCode: `val members = listOf("Viraj", "Prajwal", "Anubhav", "Aditi", "Mohit")
-
-val filtered = members
-    .filter { it.startsWith("A") || it.startsWith("V") }
-    .map { it.uppercase() }
-    .sorted()
-
-println(filtered) // [ADITI, ANUBHAV, VIRAJ]`,
+    sampleCode: `fun main() {
+    val members = listOf("Viraj", "Prajwal", "Anubhav", "Aditi", "Mohit")
+    val filtered = members
+        .filter { it.startsWith("A") || it.startsWith("V") }
+        .map { it.uppercase() }
+        .sorted()
+    println(filtered) // [ADITI, ANUBHAV, VIRAJ]
+}`,
     codeExplanation: 'Kotlin collections separate read-only views from mutable modifications at the type level, preventing unexpected side effects.',
     exercise: {
       prompt: 'Given a list of test scores, filter out scores below 60, find the average, and partition into passing and distinction buckets.',
@@ -193,21 +196,21 @@ println(filtered) // [ADITI, ANUBHAV, VIRAJ]`,
     description: 'Higher-order functions, lambdas with receivers, inline functions, extension functions, and scope functions (let, apply, run, also, with).',
     keyConcepts: ['Higher-order functions', 'Trailing lambda convention', 'Extension functions on existing types', 'Scope functions (let, apply, also, run)', 'inline and reified type parameters'],
     officialDocUrl: 'https://kotlinlang.org/docs/lambdas.html',
-    sampleCode: `// Extension function adding functionality to String
-fun String.toSlug(): String = this.lowercase().replace(" ", "-")
+    sampleCode: `fun String.toSlug(): String = lowercase().replace(" ", "-")
 
-// Scope function apply for object configuration
-val config = StringBuilder().apply {
-    append("KUG Pune")
-    append(" | ")
-    append("Kotlin 2.0")
-}.toString()
-
-println("State of Modern Kotlin".toSlug()) // state-of-modern-kotlin`,
+fun main() {
+    val config = StringBuilder().apply {
+        append("KUG Pune")
+        append(" | ")
+        append("Kotlin")
+    }.toString()
+    println(config)
+    println("State of Modern Kotlin".toSlug())
+}`,
     codeExplanation: 'Extension functions allow extending existing libraries or classes without subclassing or wrapping.',
     exercise: {
       prompt: 'Write an extension function on List<Int>.median() that calculates the median value.',
-      starterSnippet: `fun List<Int>.median(): Double {\n    // TODO: return median\n}`,
+      starterSnippet: `fun List<Int>.median(): Double {\n    TODO("Return median")\n}`,
     },
   },
   {
@@ -221,17 +224,20 @@ println("State of Modern Kotlin".toSlug()) // state-of-modern-kotlin`,
     keyConcepts: ['Nullable vs Non-nullable types', 'Safe call operator (?.)', 'Elvis operator (?:)', 'Not-null assertion (!!) and why to avoid it', 'Smart casting with is and null checks'],
     officialDocUrl: 'https://kotlinlang.org/docs/null-safety.html',
     sampleCode: `fun getMemberInitials(name: String?): String {
-    // If name is null, Elvis operator defaults to "ANON"
     val validName = name ?: return "ANON"
     return validName.take(2).uppercase()
 }
 
-val user: String? = null
-val length = user?.length ?: 0 // Safely defaults to 0`,
+fun main() {
+    val user: String? = null
+    val length = user?.length ?: 0
+    println(getMemberInitials("Pune"))
+    println(length)
+}`,
     codeExplanation: 'The compiler tracks nullability at compile-time. Dereferencing a nullable type without checking is rejected before bytecode generation.',
     exercise: {
       prompt: 'Given a nullable User object with an optional address, safely extract the postal code with fallback to "411001" (Pune central).',
-      starterSnippet: `data class User(val address: Address?)\ndata class Address(val postalCode: String?)\n\nfun getPostalCode(u: User?): String {\n    // TODO: return safe postal code\n}`,
+      starterSnippet: `data class User(val address: Address?)\ndata class Address(val postalCode: String?)\n\nfun getPostalCode(u: User?): String {\n    TODO("Return safe postal code")\n}`,
     },
   },
   {
@@ -245,7 +251,8 @@ val length = user?.length ?: 0 // Safely defaults to 0`,
     keyConcepts: ['suspend functions & continuation passing', 'Coroutine builders (launch, async)', 'Dispatchers.IO, Main, and Default', 'Structured concurrency & Job hierarchy', 'Cooperative cancellation with isActive'],
     officialDocUrl: 'https://kotlinlang.org/docs/coroutines-overview.html',
     videoUrl: 'https://www.youtube.com/watch?v=_hfBv0a09Jc',
-    sampleCode: `import kotlinx.coroutines.*
+    sampleCode: `// Requires kotlinx-coroutines-core
+import kotlinx.coroutines.*
 
 suspend fun fetchEventDetails(): String {
     delay(1000) // Non-blocking sleep
@@ -260,7 +267,7 @@ fun main() = runBlocking {
     codeExplanation: 'Coroutines suspend execution without blocking the underlying OS thread, allowing thousands of concurrent tasks with minimal memory overhead.',
     exercise: {
       prompt: 'Implement a function that fetches two mock API endpoints in parallel using async and combines their results.',
-      starterSnippet: `suspend fun combineData(): Pair<String, String> = coroutineScope {\n    // TODO: run parallel async operations\n}`,
+      starterSnippet: `import kotlinx.coroutines.coroutineScope\n\nsuspend fun combineData(): Pair<String, String> = coroutineScope {\n    TODO("Run parallel async operations")\n}`,
     },
   },
   {
@@ -273,21 +280,23 @@ fun main() = runBlocking {
     description: 'Cold streams with Flow, backpressure, transformations, StateFlow and SharedFlow for reactive state management in modern architectures.',
     keyConcepts: ['Cold Flow vs Hot Channels', 'flow builder and collect terminal operator', 'StateFlow for UI state exposure', 'SharedFlow for one-off events', 'Flow operators (debounce, flatMapLatest)'],
     officialDocUrl: 'https://kotlinlang.org/docs/flow.html',
-    sampleCode: `import kotlinx.coroutines.flow.*
+    sampleCode: `// Requires kotlinx-coroutines-core
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.runBlocking
 
 fun countdownTimer(seconds: Int): Flow<Int> = flow {
     for (i in seconds downTo 1) {
         emit(i)
-        kotlinx.coroutines.delay(1000)
     }
 }
 
-// Consuming with terminal collector
-// countdownTimer(5).collect { println("Remaining: $it") }`,
+fun main() = runBlocking {
+    countdownTimer(5).collect { println("Remaining: $it") }
+}`,
     codeExplanation: 'Kotlin Flow provides declarative asynchronous data streams with built-in cancellation and backpressure support.',
     exercise: {
       prompt: 'Create a flow that emits sensor readings and uses debounce to filter rapid fluctuations.',
-      starterSnippet: `fun sensorFlow(): Flow<Double> = flow {\n    // TODO: emit readings\n}`,
+      starterSnippet: `import kotlinx.coroutines.flow.Flow\nimport kotlinx.coroutines.flow.flow\n\nfun sensorFlow(): Flow<Double> = flow {\n    // TODO: emit readings\n}`,
     },
   },
   {
@@ -301,12 +310,16 @@ fun countdownTimer(seconds: Int): Flow<Int> = flow {
     keyConcepts: ['Declarative Compose UI (@Composable)', 'State hoisting & remember', 'ViewModel with viewModelScope', 'Navigation in Compose', 'Material 3 design system in Kotlin'],
     officialDocUrl: 'https://developer.android.com/courses/pathways/compose',
     videoUrl: 'https://www.youtube.com/watch?v=k6aVv_oT9f8',
-    sampleCode: `@Composable
+    sampleCode: `// Requires an Android project with Jetpack Compose Material 3
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun EventCard(title: String, location: String, onRegister: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    ) {
+    Card(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium)
             Text(text = location, style = MaterialTheme.typography.bodySmall)
@@ -320,7 +333,7 @@ fun EventCard(title: String, location: String, onRegister: () -> Unit) {
     codeExplanation: 'Jetpack Compose replaces imperative Android XML with reactive Kotlin functions that automatically re-render when state changes.',
     exercise: {
       prompt: 'Build a composable CounterButton that tracks click count using remember { mutableIntStateOf(0) }.',
-      starterSnippet: `@Composable\nfun CounterButton() {\n    // TODO: implement state and button\n}`,
+      starterSnippet: `import androidx.compose.runtime.Composable\n\n@Composable\nfun CounterButton() {\n    // TODO: implement state and button\n}`,
     },
   },
   {
@@ -334,18 +347,17 @@ fun EventCard(title: String, location: String, onRegister: () -> Unit) {
     keyConcepts: ['commonMain vs platform targets', 'expect / actual declarations', 'Sharing Ktor Client & SQLDelight', 'Compose Multiplatform for shared UI', 'CocoaPods and Swift Package Manager integration'],
     officialDocUrl: 'https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html',
     videoUrl: 'https://www.youtube.com/watch?v=78HhBwJ0Wcg',
-    sampleCode: `// In commonMain:
-expect fun getPlatformName(): String
+    sampleCode: `// commonMain/kotlin/Event.kt
+data class Event(val title: String, val city: String)
 
-// In androidMain:
-actual fun getPlatformName(): String = "Android SDK \${android.os.Build.VERSION.SDK_INT}"
+fun Event.label(): String = "$title · $city"
 
-// In iosMain:
-actual fun getPlatformName(): String = UIDevice.currentDevice.systemName()`,
-    codeExplanation: 'KMP compiles shared Kotlin code into JVM bytecode for Android and native Objective-C/Swift frameworks for iOS.',
+// This code can be called from Android or iOS source sets.
+fun meetupLabel(): String = Event("Kotlin Meetup", "Pune").label()`,
+    codeExplanation: 'Place this file in commonMain. Each platform can call the shared functions. For platform-specific APIs, use expect/actual declarations in separate source sets.',
     exercise: {
-      prompt: 'Declare an expect class PlatformLogger and specify how Android (Log.d) and iOS (NSLog) implement it.',
-      starterSnippet: `// commonMain\nexpect class PlatformLogger() {\n    fun log(msg: String)\n}`,
+      prompt: 'In a multiplatform project, declare PlatformLogger in commonMain and provide matching actual implementations in androidMain and iosMain.',
+      starterSnippet: `// commonMain (requires matching platform actual declarations)\nexpect class PlatformLogger() {\n    fun log(msg: String)\n}`,
     },
   },
   {
@@ -359,11 +371,23 @@ actual fun getPlatformName(): String = UIDevice.currentDevice.systemName()`,
     keyConcepts: ['Type-safe builders & @DslMarker', 'Inline value classes (@JvmInline)', 'Smart cast contracts', 'KSP (Kotlin Symbol Processing)', 'K2 Frontend Compiler internals'],
     officialDocUrl: 'https://kotlinlang.org/docs/type-safe-builders.html',
     sampleCode: `@JvmInline
-value class MemberId(val value: String) // Zero-overhead type-safety at runtime
+value class MemberId(val value: String)
 
-// Kotlin DSL builder pattern
-fun html(block: HTMLBuilder.() -> Unit): String {
-    return HTMLBuilder().apply(block).render()
+class HTMLBuilder {
+    private val parts = mutableListOf<String>()
+
+    fun text(value: String) {
+        parts.add(value)
+    }
+
+    fun render(): String = parts.joinToString("")
+}
+
+fun html(block: HTMLBuilder.() -> Unit): String =
+    HTMLBuilder().apply(block).render()
+
+fun main() {
+    println(html { text("Hello, Pune!") })
 }`,
     codeExplanation: 'Value classes prevent primitive obsession by creating compile-time type safety with zero object allocation overhead at runtime.',
     exercise: {
