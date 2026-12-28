@@ -274,14 +274,14 @@
 .join-demo .messages>a {animation-delay:2.5s}
 .join-feature .messages a:hover {text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
-  .join-feature.enter .messages>*,.join-steps.enter .grid>*,.archive.enter .timeline>div,.track,.person,.resource-card,#lesson {animation-name:arrive;animation-duration:.6s;animation-fill-mode:backwards}
-  :is(.timeline,.join-steps .grid)>:nth-child(2),.track:nth-child(2),.person:nth-child(3n+2),.resource-card:nth-child(3n+2) {animation-delay:.11s}
-  :is(.timeline,.join-steps .grid)>:nth-child(3),.track:nth-child(3),.person:nth-child(3n),.resource-card:nth-child(3n) {animation-delay:.22s}
+  .join-feature.enter .messages>*,.join-steps.enter .grid>*,.archive.enter .timeline>div,.track,.resource-card,#lesson {animation-name:arrive;animation-duration:.6s;animation-fill-mode:backwards}
+  :is(.timeline,.join-steps .grid)>:nth-child(2),.track:nth-child(2),.resource-card:nth-child(3n+2) {animation-delay:.11s}
+  :is(.timeline,.join-steps .grid)>:nth-child(3),.track:nth-child(3),.resource-card:nth-child(3n) {animation-delay:.22s}
   .timeline>:nth-child(4),.track:nth-child(4) {animation-delay:.33s}
   .timeline>:nth-child(5),.track:nth-child(5) {animation-delay:.44s}
   .timeline>:nth-child(6) {animation-delay:.55s}
   @supports (animation-timeline:view()){
-    .interior :is(.story-copy>div,.person,.resource-card,.timeline>div,.view-events section.space-y-8 .grid>div) {animation:arrive linear backwards;animation-timeline:view();animation-range:entry 0% entry 24%}
+    .interior :is(.story-copy>div,.resource-card,.timeline>div,.view-events section.space-y-8 .grid>div) {animation:arrive linear backwards;animation-timeline:view();animation-range:entry 0% entry 24%}
   }
 }
 @media(max-width:840px){

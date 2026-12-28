@@ -27,7 +27,7 @@ function ScrollToTop() {
         }
       });
     }, {rootMargin: '0px 0px -5%'});
-    document.querySelectorAll('.home-sections > section, .interior > div > *, .signature, .closing-card')
+    document.querySelectorAll('.home-sections > section, .interior > div:not(.view-team) > *, .signature, .closing-card')
       .forEach(element => observer.observe(element));
     return () => observer.disconnect();
   }, [pathname]);
