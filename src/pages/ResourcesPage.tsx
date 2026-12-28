@@ -1,12 +1,27 @@
-import { PageIntro, Cover } from '../components/PageIntro';
+import { PageIntro } from '../components/PageIntro';
+import { RecommendedKotlinProjects } from '../components/RecommendedKotlinProjects';
 import React, { useState } from 'react';
 import { RESOURCES_DATA } from '../data/resources';
-import { Search, ExternalLink } from 'lucide-react';
+import { Search, ExternalLink, FileText, BookOpen, Code2, Play, Terminal } from 'lucide-react';
+
+const previewIcons = {
+  Documentation: FileText,
+  Course: BookOpen,
+  Playlist: Play,
+  Book: BookOpen,
+  'Interactive Tool': Terminal,
+  Article: FileText,
+  Repository: Code2,
+};
+
+const PAGE_SIZE = 18;
 
 export const ResourcesPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
+
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const categories = [
     'All',
@@ -22,11 +37,13 @@ export const ResourcesPage: React.FC = () => {
     'Open Source Projects',
   ];
 
+  const query = searchTerm.trim().toLowerCase();
   const filteredResources = RESOURCES_DATA.filter((item) => {
     const matchesSearch =
-      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.tags.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
+      item.name.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.authorOrPublisher.toLowerCase().includes(query) ||
+      item.tags.some((t) => t.toLowerCase().includes(query));
 
     const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
     // 'All Levels' resources suit every audience, so they match any difficulty filter.
@@ -41,7 +58,11 @@ export const ResourcesPage: React.FC = () => {
   return (
     <div className="view-resources max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-12 text-left">
 
-      <PageIntro page="resources" title="Kotlin resources and tools">Explore documentation, playgrounds, books and open source projects selected by the KUG Pune team.</PageIntro>
+      <PageIntro page="resources" title="Kotlin resources and tools">Find Kotlin guides, books, contest practice and projects you can build.</PageIntro>
+
+      <a className="project-jump" href="#recommended-projects">
+        Explore 15 Kotlin project ideas <span aria-hidden="true">↓</span>
+      </a>
 
       {/* Search and Filters Bar */}
       <div className="space-y-4">
@@ -52,7 +73,8 @@ export const ResourcesPage: React.FC = () => {
             <input
               type="text"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              aria-label="Search resources"
+              onChange={(e) => { setSearchTerm(e.target.value); setVisibleCount(PAGE_SIZE); }}
               placeholder="Search by topic, keyword, or book title..."
               className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#222324] placeholder-[#76716E] focus:outline-none focus:border-[#222324] shadow-sm"
             />
@@ -62,7 +84,8 @@ export const ResourcesPage: React.FC = () => {
           <div className="sm:w-52">
             <select
               value={selectedDifficulty}
-              onChange={(e) => setSelectedDifficulty(e.target.value)}
+              aria-label="Filter by difficulty"
+              onChange={(e) => { setSelectedDifficulty(e.target.value); setVisibleCount(PAGE_SIZE); }}
               className="w-full px-4 py-3 rounded-full bg-white border border-black/[0.09] text-sm text-[#626367] focus:outline-none focus:border-[#222324] shadow-sm"
             >
               <option value="All">All Difficulties</option>
@@ -78,7 +101,8 @@ export const ResourcesPage: React.FC = () => {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              aria-pressed={selectedCategory === cat}
+              onClick={() => { setSelectedCategory(cat); setVisibleCount(PAGE_SIZE); }}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? 'bg-[#222324] text-[#f9f9f5] shadow-sm'
@@ -91,68 +115,55 @@ export const ResourcesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Count Indicator */}
-      <div className="text-xs font-mono text-[#76716E]">
-        Showing {filteredResources.length} curated {filteredResources.length === 1 ? 'resource' : 'resources'}
-      </div>
+      <p role="status" className="text-sm text-[#626367]">
+        {filteredResources.length} {filteredResources.length === 1 ? 'resource' : 'resources'} found
+      </p>
 
-      {/* Resources Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredResources.map((res) => (
-          <div
-            key={res.id}
-            className="resource-card p-8 rounded-[28px] border border-black/[0.08] bg-white hover:border-black/[0.18] transition-[color,background-color,border-color,box-shadow,transform] flex flex-col justify-between space-y-5 shadow-sm group hover:-translate-y-1"
-          >
-            <div className="space-y-3">
-              <Cover variant={categories.indexOf(res.category)} label={res.resourceType}/>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#4f5d90]">
-                  {res.category}
-                </span>
-                <span className="text-xs font-mono text-[#76716E]">
-                  {res.difficulty}
-                </span>
-              </div>
+      {filteredResources.length === 0 && (
+        <p className="resource-empty">No matches. Try a different keyword or clear a filter.</p>
+      )}
 
-              <h3 className="text-lg font-semibold text-[#222324] leading-snug">
-                {res.name}
-              </h3>
-
-              <div className="text-xs font-mono text-[#76716E]">
-                by {res.authorOrPublisher}
-              </div>
-
-              <p className="text-xs sm:text-sm text-[#626367] leading-relaxed line-clamp-3">
-                {res.description}
-              </p>
-            </div>
-
-            <div className="space-y-4 pt-4 border-t border-black/[0.06]">
-              <div className="flex flex-wrap gap-1">
-                {res.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-mono text-[#76716E] bg-[#ecebe5] px-2 py-0.5 rounded-full"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={res.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-full bg-[#222324] text-[#f9f9f5] hover:bg-black text-xs font-semibold flex items-center justify-between transition-colors shadow-sm"
-              >
-                <span>Visit Resource</span>
-                <ExternalLink size={13} className="opacity-80" />
+      <div className="resource-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredResources.slice(0, visibleCount).map((resource) => {
+          const Icon = previewIcons[resource.resourceType];
+          const source = new URL(resource.externalUrl).hostname.replace(/^www\./, '');
+          return (
+            <article key={resource.id} className="resource-entry">
+              <a className="resource-link" href={resource.externalUrl} target="_blank" rel="noopener noreferrer"
+                aria-label={`${resource.name} on ${source} (opens in a new tab)`}>
+                <div className="resource-preview" data-type={resource.resourceType}>
+                  <div className="resource-preview-source">
+                    <span><Icon aria-hidden="true" size={15} />{resource.resourceType}</span>
+                    <ExternalLink aria-hidden="true" size={15} />
+                  </div>
+                  <div className="resource-preview-sheet">
+                    <span className="resource-publisher">{resource.authorOrPublisher}</span>
+                    <h3>{resource.name}</h3>
+                  </div>
+                </div>
+                <div className="resource-details">
+                  <div className="resource-meta">
+                    <span>{resource.category}</span>
+                    <span>{resource.difficulty}</span>
+                  </div>
+                  <p>{resource.description}</p>
+                  <ul className="resource-topics" aria-label="Topics covered">
+                    {resource.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  <span className="resource-source">{source}</span>
+                </div>
               </a>
-            </div>
-          </div>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
+      {visibleCount < filteredResources.length && (
+        <button className="resource-more" onClick={() => setVisibleCount(count => count + PAGE_SIZE)}>
+          Show more resources
+        </button>
+      )}
+      <RecommendedKotlinProjects />
     </div>
   );
 };
