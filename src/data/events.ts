@@ -53,3 +53,31 @@ Whether you are crafting intelligent agent interfaces, mobile-first Android work
     ],
   },
 ];
+
+export const SECRET_SANTA_HACKATHON = {
+  title: 'Secret Santa Hackathon 2026',
+  date: '31 December 2026 – 1 January 2027',
+  teamSize: '3 members, including the team leader',
+  organizers: 'Kotlin User Group Pune × HackerRank Campus Crew, S-VYASA',
+  judging: 'Projects go through an AI-powered voice judging round with Chakra, HackerRank’s AI interviewer, followed by a review from the organising team.',
+  registrationUrl: 'https://forms.gle/GJZeRPM3map76Qeo6',
+  whatsappUrl: 'https://chat.whatsapp.com/JThQmUiL4fwHFQ9A3R7SAn',
+  rewards: [
+    {
+      audience: 'Top 3 teams',
+      items: [
+        'HackerRank-certified Certificate of Recognition',
+        'HackerRank Infinity Plan',
+        'Mock interview credits',
+        'Access to 1,500+ AI tools',
+      ],
+    },
+    {
+      audience: 'Every participant',
+      items: [
+        '5,000 Gnani AI credits',
+        'HackerRank-certified Certificate of Participation',
+      ],
+    },
+  ],
+};

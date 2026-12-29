@@ -1,5 +1,6 @@
 import { PageIntro } from '../components/PageIntro';
 import { Conference } from '../components/Conference';
+import { SecretSantaHackathon } from '../components/SecretSantaHackathon';
 import React from 'react';
 import { COMMUNITY_EVENTS } from '../data/events';
 import { COMMUNITY_INFO, KCD_PUNE } from '../data/community';
@@ -13,7 +14,9 @@ export const EventsPage: React.FC = () => {
   return (
     <div className="view-events max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16 text-left">
 
-      <PageIntro page="events" title="Events and collaborations">Find partner conferences, community discounts and past hackathons in Pune.</PageIntro>
+      <PageIntro page="events" title="Events and collaborations">Find upcoming hackathons, partner conferences and community discounts.</PageIntro>
+
+      <SecretSantaHackathon />
 
       <Conference />
 
