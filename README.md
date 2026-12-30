@@ -52,7 +52,7 @@ The organizing body is supported by the **Technical Team**, **Social Media & Out
 - 💬 **WhatsApp Community:** [chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb](https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb)
 - 📸 **Instagram:** [@kugpune](https://www.instagram.com/kugpune?avpt=MXJpeXBxbnR0bzM5bg%3D%3D)
 - 💼 **LinkedIn:** [company/kotlin-user-group-pune](https://www.linkedin.com/company/kotlin-user-group-pune)
-- ⚡ **Active Hackathon:** [PromptWars x Kotlin User Group Pune on Hack2Skill](https://hack2skill.com/event/promptwars-x-kotlin-user-group-pune)
+- 📅 **Featured session:** [Decoding GSoC 2027](https://luma.com/t9j6zo6s?tk=twlhBH) — 9 January 2027, 7:00–8:30 PM IST, online and free. PromptWars is listed under past events.
 
 ---
 
@@ -200,3 +200,10 @@ npm run preview
 - **Design Philosophy:** Craft standards adapted from [unslop by Damir Sokolovsky](https://github.com/heydamir/unslop) (licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Kotlin:** Kotlin is a trademark of the Kotlin Foundation. Kotlin Pune User Group is an independent developer community.
 - **Codebase License:** MIT.
+
+
+## Event update: Decoding GSoC 2027
+
+The events page features the online GSoC session with Atharva Mhaske (speaker details supplied by the organizer), the supplied event artwork, learning topics, free Luma registration, and the community link for meeting access. Date and time were verified from the public Luma metadata: 2027-01-09, 19:00–20:30 Asia/Kolkata. PromptWars appears as a compact concluded card after the upcoming events and community partners. Existing Secret Santa and KCD sections are preserved.
+
+Preview: `npm run dev -- --host 127.0.0.1 --port 5174`, then open `http://127.0.0.1:5174/events`.

@@ -81,3 +81,35 @@ export const SECRET_SANTA_HACKATHON = {
     },
   ],
 };
+
+
+// Date, timezone, free registration and access details verified against the Luma listing.
+// Speaker credentials supplied by the event organizer.
+export const GSOC_2027 = {
+  id: 'decoding-gsoc-2027',
+  title: 'Decoding GSoC 2027',
+  subtitle: 'Your roadmap to open source',
+  date: 'Saturday, 9 January 2027',
+  time: '7:00–8:30 PM IST',
+  startAt: '2027-01-09T19:00:00+05:30',
+  endAt: '2027-01-09T20:30:00+05:30',
+  format: 'Online session',
+  registrationUrl: 'https://luma.com/t9j6zo6s?tk=twlhBH',
+  communityUrl: 'https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb',
+  posterUrl: '/assets/gsoc-open-source-journey.png',
+  description: 'From choosing an organisation to your first contribution and a strong proposal. Build your GSoC preparation roadmap with someone who has been through the journey.',
+  speaker: {
+    name: 'Atharva Mhaske',
+    linkedin: 'https://www.linkedin.com/in/atharvaxdevs/',
+    credential: 'GSoC 2026 contributor · OpenScienceLabs',
+    background: 'OpenTelemetry member & contributor · Curator of gofunc.xyz',
+  },
+  topics: [
+    { title: 'Understand the ecosystem', description: 'How open source and GSoC work, and how to find organisations and projects that fit your interests.' },
+    { title: 'Make your first contribution', description: 'Choose meaningful work and communicate effectively with maintainers and mentors.' },
+    { title: 'Build a stronger proposal', description: 'Turn a project idea into a compelling proposal and avoid common application mistakes.' },
+    { title: 'Plan your 2027 journey', description: 'Learn from a contributor’s firsthand experience, build a preparation roadmap and bring your questions to the live Q&A.' },
+  ],
+  audience: 'For aspiring GSoC contributors, students, developers and anyone curious about open source. No prior open-source experience required.',
+  access: 'Register on Luma and join the community. The meeting link will be shared one hour before the session.',
+};

@@ -1,0 +1,79 @@
+.events-page { padding-top: 124px; padding-bottom: 64px; color: var(--ink); }
+.events-heading { margin-bottom: 36px; }
+.events-heading>p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.events-heading h1 { font: 500 clamp(32px,4vw,48px)/1.12 var(--display); letter-spacing: -.025em; }
+.events-heading>span { display: block; margin-top: 12px; color: var(--muted); font-size: 15px; }
+.gsoc-event { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--surface); scroll-margin-top: 96px; }
+.gsoc-feature { display: grid; grid-template-columns: 1fr 1fr; background: #182a34; color: #f5f8fa; }
+.gsoc-copy { padding: 36px; min-width: 0; }
+.gsoc-kicker { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #b8cbd4; font-size: 12px; line-height: 20px; margin-bottom: 32px; }
+.gsoc-kicker>span:last-child { border: 1px solid #ffffff29; padding: 0 8px; border-radius: 4px; color: #f5ce72; }
+.gsoc-host { font-size: 13px; color: #b8cbd4; margin-bottom: 16px; }
+.gsoc-copy h2 { font: 500 clamp(40px,4.6vw,64px)/1.04 var(--display); letter-spacing: -.035em; color: #f5f8fa; }
+.gsoc-copy h2 span { color: #f6ce68; }
+.gsoc-subtitle { margin-top: 16px; font: 500 20px/1.4 var(--display); }
+.gsoc-description { max-width: 45ch; font-size: 14px; line-height: 1.75; color: #c4d0d6; margin-top: 12px; }
+.gsoc-meta { display: grid; gap: 12px; margin-top: 28px; font-size: 13px; line-height: 20px; }
+.gsoc-meta>div { display: flex; align-items: center; gap: 12px; }
+.gsoc-meta svg { flex-shrink: 0; color: #a6bbc5; }
+.gsoc-meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gsoc-meta dd { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.gsoc-free { color: #c6d3d8; padding-left: 12px; border-left: 1px solid #ffffff40; }
+.gsoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
+.gsoc-register, .gsoc-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; }
+.gsoc-register { padding: 12px 16px; color: #182a34; background: #f6ce68; border-radius: 8px; }
+.gsoc-register:hover { background: #ffdc88; }
+.gsoc-outline { color: #d6e0e4; }
+.gsoc-outline:hover { color: #fff; }
+.gsoc-visual { min-width: 0; display: flex; flex-direction: column; }
+.gsoc-artwork { width: 100%; height: auto; flex: 1; min-height: 300px; max-height: 460px; object-fit: cover; object-position: center; }
+.gsoc-speaker { padding: 28px 32px; background: #213640; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.gsoc-speaker-label { color: #aebfc8; font-size: 12px; margin-bottom: 8px; }
+.gsoc-speaker>a { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f5f8fa; width: fit-content; }
+.gsoc-speaker h3 { font: 500 28px/1.2 var(--display); letter-spacing: -.02em; }
+.gsoc-speaker>a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.gsoc-speaker p { font-size: 13px; line-height: 20px; color: #e0e8ec; margin-top: 12px; }
+.gsoc-speaker small { font-size: 12px; line-height: 20px; color: #afc2cb; margin-top: 4px; }
+.gsoc-attend { scroll-margin-top: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 28px 36px; border-top: 1px solid var(--line); }
+.gsoc-attend h3 { font-size: 15px; font-weight: 500; }
+.gsoc-attend p { font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 8px; }
+.gsoc-attend a { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.gsoc-event a:focus-visible, .past-event a:focus-visible { outline: 3px solid #b58429; outline-offset: 5px; border-radius: 4px; }
+.events-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: end; margin-top: 64px; margin-bottom: 24px; }
+.events-section-heading h2 { font: 500 28px/1.2 var(--display); letter-spacing: -.02em; }
+.events-section-heading p { color: var(--muted); font-size: 13px; }
+.events-page>.conference { margin: 32px 0 64px; }
+.events-page>section.space-y-8 { margin-top: 48px; }
+.past-event { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 28px 0; border-block: 1px solid var(--line); }
+.past-event-status { color: var(--muted); font-size: 12px; }
+.past-event h3 { font: 500 22px/1.3 var(--display); margin-top: 8px; }
+.past-event p { max-width: 68ch; font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 8px; }
+.past-event small { display: block; color: var(--muted); font-size: 12px; margin-top: 12px; }
+.past-event>a { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+/* Event content is visible immediately, including with reduced motion. */
+.interior>.view-events.events-page>* { opacity: 1; transform: none; visibility: visible; }
+@media(max-width:1000px) {
+  .gsoc-copy { padding: 28px; }
+  .gsoc-actions { align-items: start; flex-direction: column; gap: 8px; }
+}
+@media(max-width:700px) {
+  .events-page { padding-top: 104px; }
+  .events-heading { margin-bottom: 24px; }
+  .events-heading>span { font-size: 14px; line-height: 22px; max-width: 32ch; }
+  .gsoc-feature { grid-template-columns: 1fr; }
+  .gsoc-copy { padding: 24px; }
+  .gsoc-kicker { margin-bottom: 24px; }
+  .gsoc-copy h2 { font-size: 48px; }
+  .gsoc-subtitle { font-size: 18px; }
+  .gsoc-description { font-size: 14px; }
+  .gsoc-actions { flex-direction: row; }
+  .gsoc-artwork { min-height: 0; max-height: none; flex: none; aspect-ratio: 3/2; object-fit: contain; }
+  .gsoc-speaker { padding: 24px; }
+  .gsoc-speaker h3 { font-size: 26px; }
+  .gsoc-attend { padding: 24px; gap: 24px; }
+  .gsoc-attend { grid-template-columns: 1fr; }
+  .events-section-heading { margin-top: 48px; }
+  .events-section-heading h2 { font-size: 26px; }
+  .past-event { flex-direction: column; align-items: start; gap: 20px; padding: 24px 0; }
+  .events-page>.conference { margin-top: 24px; }
+}

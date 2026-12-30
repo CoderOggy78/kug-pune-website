@@ -1,121 +1,31 @@
-import { PageIntro } from '../components/PageIntro';
+import { GSoCEvent } from '../components/GSoCEvent';
+import './events.css';
 import { Conference } from '../components/Conference';
 import { SecretSantaHackathon } from '../components/SecretSantaHackathon';
 import React from 'react';
 import { COMMUNITY_EVENTS } from '../data/events';
 import { COMMUNITY_INFO, KCD_PUNE } from '../data/community';
-import { Button } from '../components/common/Button';
-import { Calendar, MapPin, Clock, ExternalLink, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, ArrowUpRight } from 'lucide-react';
 
 export const EventsPage: React.FC = () => {
-  const event = COMMUNITY_EVENTS[0];
-  const isConcluded = event.status === 'completed';
+  const pastEvents = COMMUNITY_EVENTS.filter(event => event.status === 'completed');
 
   return (
-    <div className="view-events max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16 text-left">
+    <div className="view-events events-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
 
-      <PageIntro page="events" title="Events and collaborations">Find upcoming hackathons, partner conferences and community discounts.</PageIntro>
+      <header className="events-heading">
+        <p>Meet the community</p>
+        <h1>Events & collaborations</h1>
+        <span>Learn together. Build something. Find your next step.</span>
+      </header>
+
+      <GSoCEvent />
+
+      <div className="events-section-heading"><h2>More to look forward to</h2><p>Hackathons and partner conferences</p></div>
 
       <SecretSantaHackathon />
 
       <Conference />
-
-      {/* Past event */}
-      <div className="archive p-8 sm:p-14 rounded-[32px] bg-[#1F1C1B] text-[#f9f9f5] shadow-xl relative overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-          {/* Main Details */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="flex flex-wrap items-center gap-2">
-              {isConcluded ? (
-                <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-white/[0.1] text-[#D4CFC9] border border-white/[0.14] flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A8A29E]"></span>
-                  Concluded Event
-                </span>
-              ) : (
-                <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                  Registrations Open
-                </span>
-              )}
-              <span className="text-xs font-mono px-3.5 py-1 rounded-full bg-white/[0.08] text-[#91CEEF]">
-                {event.category}
-              </span>
-              <span className="text-xs font-mono px-3.5 py-1 rounded-full bg-white/[0.05] text-[#A8A29E]">
-                Partner: {event.partner}
-              </span>
-            </div>
-
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#f9f9f5]">
-              {event.title}
-            </h2>
-
-            <p className="text-sm sm:text-base text-[#D4CFC9] leading-relaxed max-w-2xl">
-              {event.fullDescription}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
-              <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08] text-[#D4CFC9] flex items-center gap-2">
-                <Calendar size={15} className="text-[#91CEEF]" />
-                <span>{event.date}</span>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08] text-[#D4CFC9] flex items-center gap-2">
-                <Clock size={15} className="text-[#91CEEF]" />
-                <span>{event.time}</span>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08] text-[#D4CFC9] flex items-center gap-2">
-                <MapPin size={15} className="text-[#91CEEF]" />
-                <span>{event.location}</span>
-              </div>
-            </div>
-
-            {/* Registration / Archive Action Buttons */}
-            <div className="pt-4 flex flex-wrap gap-3">
-              <Button href={event.registrationUrl} variant="primary" size="lg" className="!bg-[#f9f9f5] !text-[#222324] hover:!bg-white shadow-sm">
-                <span>{isConcluded ? 'View Event on Hack2Skill' : 'Register on Hack2Skill'}</span>
-                <ExternalLink size={14} />
-              </Button>
-              <Button href="https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb" variant="secondary" size="lg" className="!bg-white/[0.08] !text-white !border-white/[0.14] hover:!bg-white/[0.14]">
-                <span>Join Community WhatsApp</span>
-              </Button>
-            </div>
-          </div>
-
-          {/* Right Column: Challenge Tracks & Agenda */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="p-6 rounded-[28px] bg-white/[0.04] border border-white/[0.08] space-y-4">
-              <div className="text-xs font-mono  text-[#91CEEF] font-semibold">
-                Challenge Tracks
-              </div>
-              <ul className="space-y-3 text-xs text-[#D4CFC9]">
-                {event.tracks?.map((track, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={14} className="text-[#10B981] mt-0.5 shrink-0" />
-                    <span>{track}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {event.agenda && (
-              <div className="p-6 rounded-[28px] bg-white/[0.04] border border-white/[0.08] space-y-4">
-                <div className="text-xs font-mono  text-[#91CEEF] font-semibold">
-                  Sprint Schedule
-                </div>
-                <div className="timeline space-y-3">
-                  {event.agenda.map((slot, i) => (
-                    <div key={i} className="text-xs border-l-2 border-[#91CEEF]/40 pl-3 space-y-0.5">
-                      <div className="font-mono text-xs text-[#A8A29E]">{slot.time}</div>
-                      <div className="font-semibold text-white">{slot.title}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-        </div>
-      </div>
 
       {/* Community Partnerships Section */}
       <section className="space-y-8">
@@ -198,6 +108,14 @@ export const EventsPage: React.FC = () => {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="past-events" aria-labelledby="past-events-heading">
+        <div className="events-section-heading"><h2 id="past-events-heading">Past events</h2><p>Previous community collaborations</p></div>
+        {pastEvents.map(event => <article className="past-event" key={event.id}>
+          <div><span className="past-event-status">Concluded · {event.category}</span><h3>{event.title}</h3><p>{event.shortDescription}</p><small>With {event.partner}</small></div>
+          <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer">View past event <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </article>)}
       </section>
 
     </div>
