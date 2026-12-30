@@ -25,10 +25,16 @@ export function GSoCEvent() {
         <div className="gsoc-visual">
           <img className="gsoc-artwork" src={event.posterUrl} alt="GSoC open-source journey: a coding sun, contribution roadmap, GitHub mascot and a laptop" width="1536" height="1024" fetchPriority="high" />
           <div className="gsoc-speaker">
-            <span className="gsoc-speaker-label">Your guide to the journey</span>
-            <a href={event.speaker.linkedin} target="_blank" rel="noopener noreferrer"><h3>{event.speaker.name}</h3><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only"> on LinkedIn</span></a>
-            <p>{event.speaker.credential}</p>
-            <small>{event.speaker.background}</small>
+            <span className="gsoc-speaker-label">Your guides to the journey</span>
+            <div className="gsoc-speaker-list">
+              {event.speakers.map((speaker) => (
+                <div key={speaker.name} className="gsoc-speaker-item">
+                  <a href={speaker.linkedin} target="_blank" rel="noopener noreferrer"><h3>{speaker.name}</h3><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only"> on LinkedIn</span></a>
+                  <p>{speaker.credential}</p>
+                  <small>{speaker.background}</small>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

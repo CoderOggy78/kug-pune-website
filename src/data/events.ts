@@ -97,13 +97,21 @@ export const GSOC_2027 = {
   registrationUrl: 'https://luma.com/t9j6zo6s?tk=twlhBH',
   communityUrl: 'https://chat.whatsapp.com/EjBcdnXgS0c5P7q71Sxvfb',
   posterUrl: '/assets/gsoc-open-source-journey.png',
-  description: 'From choosing an organisation to your first contribution and a strong proposal. Build your GSoC preparation roadmap with someone who has been through the journey.',
-  speaker: {
-    name: 'Atharva Mhaske',
-    linkedin: 'https://www.linkedin.com/in/atharvaxdevs/',
-    credential: 'GSoC 2026 contributor · OpenScienceLabs',
-    background: 'OpenTelemetry member & contributor · Curator of gofunc.xyz',
-  },
+  description: 'From choosing an organisation to your first contribution and a strong proposal. Build your GSoC preparation roadmap with contributors who have been through the journey.',
+  speakers: [
+    {
+      name: 'Atharva Mhaske',
+      linkedin: 'https://www.linkedin.com/in/atharvaxdevs/',
+      credential: 'GSoC 2026 contributor · OpenScienceLabs',
+      background: 'OpenTelemetry member & contributor · Curator of gofunc.xyz',
+    },
+    {
+      name: 'Yash Mahakal',
+      linkedin: 'https://www.linkedin.com/in/yash-mahakal/',
+      credential: 'GSoC 2026 contributor · Meshery',
+      background: 'CNCF Kubestronaut · DevOps & Cloud Engineer at InfrAudit',
+    },
+  ],
   topics: [
     { title: 'Understand the ecosystem', description: 'How open source and GSoC work, and how to find organisations and projects that fit your interests.' },
     { title: 'Make your first contribution', description: 'Choose meaningful work and communicate effectively with maintainers and mentors.' },
