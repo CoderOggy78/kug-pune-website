@@ -26,11 +26,20 @@ export const KCD_PUNE = {
   role: 'Community Partner',
   status: 'active' as const,
   url: 'https://kcdpune.com/',
-  registerUrl: 'https://konfhub.com/kcd-pune-2027',
+  registerUrl: 'https://www.goavo.ai/events/ticket/fillup?id=6b348ac231ffd796a14a9199',
   logo: '/assets/kcd-pune-2027.webp',
   date: '13 February 2027',
-  venue: "Marigold Banquets ’N’ Conventions, Pune",
+  venue: "Marigold Banquets ’N’ Conventions, Bavdhan, Pune",
   discount: 'KOTLIN10',
+  newYearSale: {
+    date: '1 January 2027 only',
+    closesAt: '2027-01-02T00:00:00+05:30',
+    poster: '/assets/kcd-pune-new-year-sale.png',
+    offers: [
+      { code: 'KOTLINHNY20', savings: '20% off', ticket: 'Session ticket' },
+      { code: 'KOTLINHNY27', savings: '27% off', ticket: 'Workshop ticket' },
+    ],
+  },
   description: 'Join Cloud Native Pune for a day of Kubernetes, cloud native technology, open source and AI.',
 };
 

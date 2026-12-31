@@ -542,3 +542,43 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible 
   text-underline-offset: 3px;
 }
 .project-idea a svg { flex-shrink: 0; }
+
+#kcd-pune-spotlight { scroll-margin-top: 6rem; }
+.kcd-sale {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 28%);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid #dcd0ef;
+  border-radius: 20px;
+  background: #f5eefc;
+  color: #25183c;
+}
+.kcd-sale h3 { margin: 4px 0 8px; font: 600 clamp(26px, 4vw, 48px)/1.1 var(--display); }
+.kcd-sale-date { color: #614084; font-size: 14px; font-weight: 700; }
+.kcd-sale-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.kcd-sale-offer { padding: 14px; border-radius: 12px; background: #e7d8fb; }
+.kcd-sale-offer + .kcd-sale-offer { background: #ffdfc8; }
+.kcd-sale-offer > strong { display: block; font: 600 clamp(20px, 2.5vw, 32px)/1.15 var(--display); }
+.kcd-sale-offer > span { font-size: 14px; }
+.discount-code button { display: inline-flex; align-items: center; gap: 8px; user-select: text; }
+.discount-code button svg { width: 16px; height: 16px; flex: none; }
+.discount-code small { display: block; }
+.discount-code small:empty { display: none; }
+.offer > .discount-code { margin-top: auto; }
+.offer .discount-code button { font-size: clamp(25px, 3.8vw, 55px); }
+.kcd-sale .discount-code button { margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: #fff; font: 700 13px/1.3 ui-monospace, monospace; }
+.kcd-sale .discount-code button:hover { background: #fff8ed; }
+.kcd-sale-tickets { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 9px; background: #302345; color: #fff; font-weight: 700; }
+.kcd-sale-tickets:hover { background: #493479; }
+.kcd-sale-poster { display: block; overflow: hidden; border-radius: 12px; }
+.kcd-sale-poster img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .kcd-sale { grid-template-columns: minmax(0, 1fr); }
+  .kcd-sale-poster { width: min(100%, 320px); }
+}
+@media (max-width: 390px) {
+  .kcd-sale-offers { grid-template-columns: minmax(0, 1fr); }
+}
