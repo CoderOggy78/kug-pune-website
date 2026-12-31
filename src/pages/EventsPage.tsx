@@ -23,9 +23,9 @@ export const EventsPage: React.FC = () => {
 
       <div className="events-section-heading"><h2>More to look forward to</h2><p>Hackathons and partner conferences</p></div>
 
-      <SecretSantaHackathon />
-
       <Conference />
+
+      <SecretSantaHackathon />
 
       {/* Community Partnerships Section */}
       <section className="space-y-8">
