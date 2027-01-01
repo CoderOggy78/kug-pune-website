@@ -3,7 +3,7 @@ import { PuneStory } from '../components/CommunityScenes';
 import React from 'react';
 import { Button } from '../components/common/Button';
 import { COMMUNITY_INFO } from '../data/community';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -128,6 +128,40 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <section id="kotlin-ambassadors" aria-labelledby="kotlin-ambassadors-heading"
+        className="scroll-mt-24 rounded-[28px] border border-[#dcd0ef] bg-[#f5eefc] p-6 sm:p-9 text-[#302345]">
+        <div className="grid gap-6 md:grid-cols-2 md:items-start">
+          <div className="min-w-0 space-y-4">
+            <h2 id="kotlin-ambassadors-heading" className="text-2xl sm:text-3xl font-semibold">
+              Kotlin Ambassadors Program
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed">
+              The Kotlin team recognises experienced contributors who help the ecosystem grow through teaching,
+              speaking, open source, mentorship, and organising developer communities.
+            </p>
+            <Button href="https://kotlinlang.org/community/ambassadors/" variant="accent">
+              Explore the official program <ArrowUpRight size={16} aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="rounded-[20px] bg-white p-5 sm:p-6 space-y-4 text-sm leading-relaxed">
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold">How selection works</h3>
+              <p>
+                The program is invitation-only. The Kotlin team identifies candidates, and current ambassadors
+                can nominate contributors they know.
+              </p>
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold">What ambassadors receive</h3>
+              <p>
+                Ambassadors can connect with the Kotlin team and peers worldwide, get support for community
+                activities, and receive a personal JetBrains subscription and a KotlinConf ticket.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* How to contribute & Join */}
       <div className="p-8 sm:p-10 rounded-[32px] bg-[#1F1C1B] text-[#f9f9f5] space-y-5 shadow-lg">
