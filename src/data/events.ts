@@ -59,9 +59,7 @@ export const SECRET_SANTA_HACKATHON = {
   date: '31 December 2026 – 1 January 2027',
   teamSize: '3 members, including the team leader',
   organizers: 'Kotlin User Group Pune × HackerRank Campus Crew, S-VYASA',
-  judging: 'Projects go through an AI-powered voice judging round with Chakra, HackerRank’s AI interviewer, followed by a review from the organising team.',
-  registrationUrl: 'https://forms.gle/GJZeRPM3map76Qeo6',
-  whatsappUrl: 'https://chat.whatsapp.com/JThQmUiL4fwHFQ9A3R7SAn',
+  judging: 'The judging format included an AI-powered voice round with Chakra, HackerRank’s AI interviewer, followed by a review from the organising team.',
   rewards: [
     {
       audience: 'Top 3 teams',

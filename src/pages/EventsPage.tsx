@@ -25,8 +25,6 @@ export const EventsPage: React.FC = () => {
 
       <Conference />
 
-      <SecretSantaHackathon />
-
       {/* Community Partnerships Section */}
       <section className="space-y-8">
         <div className="space-y-2 max-w-2xl">
@@ -112,6 +110,7 @@ export const EventsPage: React.FC = () => {
 
       <section className="past-events" aria-labelledby="past-events-heading">
         <div className="events-section-heading"><h2 id="past-events-heading">Past events</h2><p>Previous community collaborations</p></div>
+        <SecretSantaHackathon />
         {pastEvents.map(event => <article className="past-event" key={event.id}>
           <div><span className="past-event-status">Concluded · {event.category}</span><h3>{event.title}</h3><p>{event.shortDescription}</p><small>With {event.partner}</small></div>
           <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer">View past event <ArrowUpRight size={16} aria-hidden="true" /></a>

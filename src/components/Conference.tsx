@@ -35,38 +35,7 @@ function DiscountCode({ code, hint }: { code: string; hint?: string }) {
 }
 
 export function Conference() {
-  const sale = event.newYearSale;
-  const [showSale, setShowSale] = useState(() => Date.now() < Date.parse(sale.closesAt));
-
-  useEffect(() => {
-    if (!showSale) return;
-    const timer = window.setTimeout(() => setShowSale(false), Math.max(0, Date.parse(sale.closesAt) - Date.now()));
-    return () => window.clearTimeout(timer);
-  }, [showSale, sale.closesAt]);
-
   return <section className="conference" aria-label={event.title} id="kcd-pune-spotlight">
-    {showSale && (
-      <article className="kcd-sale">
-        <div className="kcd-sale-details">
-          <p className="kcd-sale-date">{sale.date} · IST</p>
-          <h3>KCD Pune New Year sale</h3>
-          <p>Save on regular tickets with one of these codes at checkout.</p>
-          <div className="kcd-sale-offers">
-            {sale.offers.map(offer => (
-              <div key={offer.code} className="kcd-sale-offer">
-                <strong>{offer.savings}</strong>
-                <span>{offer.ticket}</span>
-                <DiscountCode code={offer.code} />
-              </div>
-            ))}
-          </div>
-          <a className="kcd-sale-tickets" href={event.registerUrl}>Get tickets <ArrowUpRight size={16} aria-hidden="true" /></a>
-        </div>
-        <a className="kcd-sale-poster" href={sale.poster} aria-label="Open full KCD Pune New Year sale poster">
-          <img src={sale.poster} alt="KCD Pune 2027 New Year sale poster from KUG Pune" width={1080} height={1350} loading="lazy" />
-        </a>
-      </article>
-    )}
     <div className="pass-wrap">
       <article className="event-pass">
         <div className="pass-label"><CommunityLogo/> KUG Pune · {event.role}</div>
@@ -79,6 +48,7 @@ export function Conference() {
     <div className="offer">
       <a href={event.url}>KCD Pune 2027 <ArrowUpRight size={18}/></a>
       <p>{event.description}</p>
+      <p className="kcd-sale-expired">The 1 January sale has ended. KOTLINHNY20 and KOTLINHNY27 have expired.</p>
       <DiscountCode code={event.discount} hint="Copy the 10% community discount code" />
     </div>
   </section>;
