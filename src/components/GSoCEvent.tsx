@@ -7,9 +7,8 @@ export function GSoCEvent() {
     <section id={event.id} className="gsoc-event" aria-labelledby="gsoc-heading">
       <div className="gsoc-feature">
         <div className="gsoc-copy">
-          <div className="gsoc-kicker"><span>{ended ? 'Past session' : 'Featured session'}</span><span>{ended ? 'Concluded' : 'Registration open'}</span></div>
-          <p className="gsoc-host">Kotlin User Group Pune presents</p>
-          <h2 id="gsoc-heading">Decoding<br />GSoC <span>2027</span></h2>
+          <p className="gsoc-kicker">{ended ? 'Session concluded' : 'Registration open'}</p>
+          <h2 id="gsoc-heading">Decoding GSoC 2027</h2>
           <p className="gsoc-subtitle">{event.subtitle}</p>
           <p className="gsoc-description">{event.description}</p>
           <dl className="gsoc-meta">
@@ -25,7 +24,7 @@ export function GSoCEvent() {
         <div className="gsoc-visual">
           <img className="gsoc-artwork" src={event.posterUrl} alt="GSoC open-source journey: a coding sun, contribution roadmap, GitHub mascot and a laptop" width="1536" height="1024" fetchPriority="high" />
           <div className="gsoc-speaker">
-            <span className="gsoc-speaker-label">Your guides to the journey</span>
+            <span className="gsoc-speaker-label">Speakers</span>
             <div className="gsoc-speaker-list">
               {event.speakers.map((speaker) => (
                 <div key={speaker.name} className="gsoc-speaker-item">
@@ -39,7 +38,7 @@ export function GSoCEvent() {
         </div>
       </div>
       <div id="gsoc-join" className="gsoc-attend">
-        <div><h3>New to open source? You belong here.</h3><p>{event.audience}</p></div>
+        <div><h3>Who should attend</h3><p>{event.audience}</p></div>
         <div><h3>How to join</h3><p>{event.access}</p><a href={event.communityUrl} target="_blank" rel="noopener noreferrer">Join the community<ArrowUpRight size={16} aria-hidden="true" /></a></div>
       </div>
     </section>

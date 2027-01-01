@@ -119,3 +119,21 @@ export const GSOC_2027 = {
   audience: 'For aspiring GSoC contributors, students, developers and anyone curious about open source. No prior open-source experience required.',
   access: 'Register on Luma and join the community. The meeting link will be shared one hour before the session.',
 };
+
+export const CODE_TO_CONTEST = {
+  id: 'from-code-to-contest',
+  title: 'From Code to Contest',
+  subtitle: 'An Introduction to Competitive Programming',
+  date: 'Sunday, 17 January 2027',
+  time: '8:00–9:00 PM IST',
+  startAt: '2027-01-17T20:00:00+05:30',
+  endAt: '2027-01-17T21:00:00+05:30',
+  format: 'Online via Google Meet',
+  registrationUrl: 'https://luma.com/0by4nmai',
+  posterUrl: '/assets/from-code-to-contest.png',
+  topics: [
+    'Data structures, algorithms, and how to break down a problem',
+    'Competitive programming platforms, ratings, and ICPC',
+    'Common beginner mistakes and a practical preparation roadmap',
+  ],
+};

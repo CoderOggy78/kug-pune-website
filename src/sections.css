@@ -281,7 +281,7 @@
   .timeline>:nth-child(5),.track:nth-child(5) {animation-delay:.44s}
   .timeline>:nth-child(6) {animation-delay:.55s}
   @supports (animation-timeline:view()){
-    .interior :is(.story-copy>div,.resource-card,.timeline>div,.view-events section.space-y-8 .grid>div) {animation:arrive linear backwards;animation-timeline:view();animation-range:entry 0% entry 24%}
+    .interior :is(.story-copy>div,.resource-card,.timeline>div) {animation:arrive linear backwards;animation-timeline:view();animation-range:entry 0% entry 24%}
   }
 }
 @media(max-width:840px){
