@@ -69,50 +69,6 @@
   .events-page>.conference { margin-top: 24px; }
 }
 
-.contest-event {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: start;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--surface);
-  scroll-margin-top: 96px;
-}
-.contest-copy {
-  display: grid;
-  gap: 16px;
-  padding: var(--event-padding);
-  min-width: 0;
-  font-size: 14px;
-  line-height: 1.65;
-}
-.contest-copy > p, .contest-topics { color: var(--muted); }
-.contest-title { font: 500 clamp(32px, 4vw, 52px)/1.08 var(--display); letter-spacing: -.025em; }
-.contest-subtitle { font-size: clamp(16px, 1.8vw, 19px); line-height: 1.4; }
-.contest-meta { display: grid; gap: 8px; padding-block: 16px; border-block: 1px solid var(--line); }
-.contest-meta li { display: flex; align-items: center; gap: 10px; }
-.contest-meta svg { flex: none; color: var(--muted); }
-.contest-topics { display: grid; gap: 4px; list-style: disc; padding-left: 20px; }
-.contest-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.contest-actions a { min-height: 44px; height: auto; }
-.contest-poster {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  height: 100%;
-  padding: var(--event-padding);
-  background: var(--tile);
-}
-.contest-poster img {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
 .events-page > .conference { gap: 16px; }
 .events-page .pass-wrap { padding: var(--event-padding); background: var(--tile); border: 1px solid var(--line); perspective: none; }
 .events-page .pass-wrap::before { display: none; }
@@ -136,8 +92,4 @@
 .events-page a:focus-visible, .events-page button:focus-visible, .events-page summary:focus-visible {
   outline: 2px solid #a58bf4;
   outline-offset: 4px;
-}
-@media (max-width: 700px) {
-  .contest-event { grid-template-columns: minmax(0, 1fr); }
-  .contest-poster { border-top: 1px solid var(--line); }
 }

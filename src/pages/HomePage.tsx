@@ -6,6 +6,7 @@ import { CORE_TEAM } from '../data/team';
 import { PuneHero } from '../components/home/PuneHero';
 import { Walkthrough } from '../components/home/Walkthrough';
 import { Conference } from '../components/Conference';
+import { CodeToContest } from '../components/CodeToContest';
 
 const topics = [
   ['Kotlin basics','fun', '/learn?topic=fundamentals'],
@@ -81,7 +82,9 @@ export function HomePage(){
     <div className="home-sections">
       <section>
         <h2>Community spotlight</h2>
-        <p className="subline">Meet Pune’s cloud native community at our partner conference.</p>
+        <div className="mt-8">
+          <CodeToContest spotlight />
+        </div>
         <Conference/>
         <Link className="more" to="/events">All events and collaborations ↗</Link>
       </section>
